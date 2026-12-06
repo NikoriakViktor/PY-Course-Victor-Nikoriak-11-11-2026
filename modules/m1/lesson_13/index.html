@@ -4149,13 +4149,23 @@
 <p>Адміністратор запускає звіт за липень і бачить <strong>два</strong> звіти. Перший — з трьох тестових чеків:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>python<span class="w"> </span>main.py<span class="w"> </span><span class="m">2024</span><span class="w"> </span><span class="m">7</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>пт — чеків:  2, виторг:    860.00, середній: 430.00
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>сб — чеків:  1, виторг:    980.00, середній: 980.00
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>Найкращий день: сб
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>За прийомом їжі: {'вечеря': 2, 'обід': 1}
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>Звіт кафе: липень 2024, днів: 31, чеків: 86
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>пн — чеків: 17, виторг:  14561.67, середній: 856.57
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>...
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>+------+-------+--------+--------------+
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>| День | Чеків | Виторг | Середній чек |
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>+------+-------+--------+--------------+
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>| пт   |     2 | 860.00 |       430.00 |
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>| сб   |     1 | 980.00 |       980.00 |
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>+------+-------+--------+--------------+
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>+------------+-------+--------+---------------+---------+--------------+
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>| Прийом їжі | Чеків | Частка |               |  Виторг | Середній чек |
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>+------------+-------+--------+---------------+---------+--------------+
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>| вечеря     |     2 |    67% | █████████████ | 1520.00 |       760.00 |
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>| обід       |     1 |    33% | ███████       |  320.00 |       320.00 |
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>+------------+-------+--------+---------------+---------+--------------+
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>Найкращий день: сб
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>Звіт кафе: липень 2024, днів: 31, чеків: 86
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>+------+-------+----------+--------------+
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>| День | Чеків |   Виторг | Середній чек |
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>...
 </code></pre></div>
 <p><code>main.py</code> виконав <code>from report import print_report</code> → Python виконав <code>report.py</code> зверху вниз → разом з функціями виконався і тестовий <code>print_report(orders)</code>. Це <strong>побічний ефект імпорту</strong>. А от другий <code>import report</code> у тій самій програмі вже нічого не надрукує: модуль у кеші.</p>
 <h2 id="if-__name__-__main__"><code>if __name__ == "__main__":</code><a class="headerlink" href="#if-__name__-__main__" title="Permanent link">&para;</a></h2>
@@ -4505,7 +4515,38 @@
 <span class="normal"><a href="#__codelineno-46-52">52</a></span>
 <span class="normal"><a href="#__codelineno-46-53">53</a></span>
 <span class="normal"><a href="#__codelineno-46-54">54</a></span>
-<span class="normal"><a href="#__codelineno-46-55">55</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="sd">"""Чеки кафе: сирі записи з каси і перетворення на Order з уроку 8."""</span>
+<span class="normal"><a href="#__codelineno-46-55">55</a></span>
+<span class="normal"><a href="#__codelineno-46-56">56</a></span>
+<span class="normal"><a href="#__codelineno-46-57">57</a></span>
+<span class="normal"><a href="#__codelineno-46-58">58</a></span>
+<span class="normal"><a href="#__codelineno-46-59">59</a></span>
+<span class="normal"><a href="#__codelineno-46-60">60</a></span>
+<span class="normal"><a href="#__codelineno-46-61">61</a></span>
+<span class="normal"><a href="#__codelineno-46-62">62</a></span>
+<span class="normal"><a href="#__codelineno-46-63">63</a></span>
+<span class="normal"><a href="#__codelineno-46-64">64</a></span>
+<span class="normal"><a href="#__codelineno-46-65">65</a></span>
+<span class="normal"><a href="#__codelineno-46-66">66</a></span>
+<span class="normal"><a href="#__codelineno-46-67">67</a></span>
+<span class="normal"><a href="#__codelineno-46-68">68</a></span>
+<span class="normal"><a href="#__codelineno-46-69">69</a></span>
+<span class="normal"><a href="#__codelineno-46-70">70</a></span>
+<span class="normal"><a href="#__codelineno-46-71">71</a></span>
+<span class="normal"><a href="#__codelineno-46-72">72</a></span>
+<span class="normal"><a href="#__codelineno-46-73">73</a></span>
+<span class="normal"><a href="#__codelineno-46-74">74</a></span>
+<span class="normal"><a href="#__codelineno-46-75">75</a></span>
+<span class="normal"><a href="#__codelineno-46-76">76</a></span>
+<span class="normal"><a href="#__codelineno-46-77">77</a></span>
+<span class="normal"><a href="#__codelineno-46-78">78</a></span>
+<span class="normal"><a href="#__codelineno-46-79">79</a></span>
+<span class="normal"><a href="#__codelineno-46-80">80</a></span>
+<span class="normal"><a href="#__codelineno-46-81">81</a></span>
+<span class="normal"><a href="#__codelineno-46-82">82</a></span>
+<span class="normal"><a href="#__codelineno-46-83">83</a></span>
+<span class="normal"><a href="#__codelineno-46-84">84</a></span>
+<span class="normal"><a href="#__codelineno-46-85">85</a></span>
+<span class="normal"><a href="#__codelineno-46-86">86</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="sd">"""Чеки кафе: сирі записи з каси і перетворення на Order з уроку 8."""</span>
 <a id="__codelineno-46-2" name="__codelineno-46-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 <a id="__codelineno-46-3" name="__codelineno-46-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
 <a id="__codelineno-46-4" name="__codelineno-46-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
@@ -4551,138 +4592,326 @@
 <a id="__codelineno-46-44" name="__codelineno-46-44"></a>    <span class="k">return</span> <span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">year</span> <span class="o">==</span> <span class="n">year</span> <span class="ow">and</span> <span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="n">month</span>
 <a id="__codelineno-46-45" name="__codelineno-46-45"></a>
 <a id="__codelineno-46-46" name="__codelineno-46-46"></a>
-<a id="__codelineno-46-47" name="__codelineno-46-47"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">to_order</span><span class="p">(</span><span class="n">raw</span><span class="p">):</span>
-</span><a id="__codelineno-46-48" name="__codelineno-46-48"></a><span class="w">    </span><span class="sd">"""RawOrder -&gt; Order: день і прийом їжі обчислюються з мітки часу."""</span>
-<a id="__codelineno-46-49" name="__codelineno-46-49"></a>    <span class="k">return</span> <span class="n">Order</span><span class="p">(</span>
-<a id="__codelineno-46-50" name="__codelineno-46-50"></a>        <span class="n">total_bill</span><span class="o">=</span><span class="n">raw</span><span class="o">.</span><span class="n">total_bill</span><span class="p">,</span>
-<a id="__codelineno-46-51" name="__codelineno-46-51"></a>        <span class="n">tip</span><span class="o">=</span><span class="n">raw</span><span class="o">.</span><span class="n">tip</span><span class="p">,</span>
-<a id="__codelineno-46-52" name="__codelineno-46-52"></a>        <span class="n">day</span><span class="o">=</span><span class="n">day_from_timestamp</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="p">),</span>
-<a id="__codelineno-46-53" name="__codelineno-46-53"></a>        <span class="n">time</span><span class="o">=</span><span class="n">meal_type_from_hour</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">hour</span><span class="p">),</span>
-<a id="__codelineno-46-54" name="__codelineno-46-54"></a>        <span class="n">size</span><span class="o">=</span><span class="n">raw</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
-<a id="__codelineno-46-55" name="__codelineno-46-55"></a>    <span class="p">)</span>
+<a id="__codelineno-46-47" name="__codelineno-46-47"></a><span class="c1"># Набір seaborn "tips" (урок 8): дні й прийоми їжі англійською → як у rules.DAYS</span>
+<a id="__codelineno-46-48" name="__codelineno-46-48"></a><span class="n">TIPS_DAYS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Thur"</span><span class="p">:</span> <span class="s2">"чт"</span><span class="p">,</span> <span class="s2">"Fri"</span><span class="p">:</span> <span class="s2">"пт"</span><span class="p">,</span> <span class="s2">"Sat"</span><span class="p">:</span> <span class="s2">"сб"</span><span class="p">,</span> <span class="s2">"Sun"</span><span class="p">:</span> <span class="s2">"нд"</span><span class="p">}</span>
+<a id="__codelineno-46-49" name="__codelineno-46-49"></a><span class="n">TIPS_TIMES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Lunch"</span><span class="p">:</span> <span class="s2">"обід"</span><span class="p">,</span> <span class="s2">"Dinner"</span><span class="p">:</span> <span class="s2">"вечеря"</span><span class="p">}</span>
+<a id="__codelineno-46-50" name="__codelineno-46-50"></a>
+<a id="__codelineno-46-51" name="__codelineno-46-51"></a>
+<a id="__codelineno-46-52" name="__codelineno-46-52"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">orders_from_tips</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+</span><a id="__codelineno-46-53" name="__codelineno-46-53"></a><span class="w">    </span><span class="sd">"""Рядки набору tips (словники) -&gt; list[Order]."""</span>
+<a id="__codelineno-46-54" name="__codelineno-46-54"></a>    <span class="k">return</span> <span class="p">[</span>
+<a id="__codelineno-46-55" name="__codelineno-46-55"></a>        <span class="n">Order</span><span class="p">(</span>
+<a id="__codelineno-46-56" name="__codelineno-46-56"></a>            <span class="n">total_bill</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"total_bill"</span><span class="p">]),</span>
+<a id="__codelineno-46-57" name="__codelineno-46-57"></a>            <span class="n">tip</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"tip"</span><span class="p">]),</span>
+<a id="__codelineno-46-58" name="__codelineno-46-58"></a>            <span class="n">day</span><span class="o">=</span><span class="n">TIPS_DAYS</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"day"</span><span class="p">])],</span>
+<a id="__codelineno-46-59" name="__codelineno-46-59"></a>            <span class="n">time</span><span class="o">=</span><span class="n">TIPS_TIMES</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])],</span>
+<a id="__codelineno-46-60" name="__codelineno-46-60"></a>            <span class="n">size</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"size"</span><span class="p">]),</span>
+<a id="__codelineno-46-61" name="__codelineno-46-61"></a>        <span class="p">)</span>
+<a id="__codelineno-46-62" name="__codelineno-46-62"></a>        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span>
+<a id="__codelineno-46-63" name="__codelineno-46-63"></a>    <span class="p">]</span>
+<a id="__codelineno-46-64" name="__codelineno-46-64"></a>
+<a id="__codelineno-46-65" name="__codelineno-46-65"></a>
+<a id="__codelineno-46-66" name="__codelineno-46-66"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">load_tips_orders</span><span class="p">():</span>
+</span><a id="__codelineno-46-67" name="__codelineno-46-67"></a><span class="w">    </span><span class="sd">"""244 справжні чеки з набору seaborn "tips" -&gt; list[Order].</span>
+<a id="__codelineno-46-68" name="__codelineno-46-68"></a>
+<a id="__codelineno-46-69" name="__codelineno-46-69"></a><span class="sd">    seaborn — сторонній пакет (pip install seaborn), тому імпорт усередині функції:</span>
+<a id="__codelineno-46-70" name="__codelineno-46-70"></a><span class="sd">    main.py і тести працюють і без нього. Перший виклик качає дані з інтернету, далі — з кешу.</span>
+<a id="__codelineno-46-71" name="__codelineno-46-71"></a><span class="sd">    """</span>
+<a id="__codelineno-46-72" name="__codelineno-46-72"></a><span class="hll">    <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+</span><a id="__codelineno-46-73" name="__codelineno-46-73"></a>
+<a id="__codelineno-46-74" name="__codelineno-46-74"></a>    <span class="n">tips_df</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"tips"</span><span class="p">)</span>
+<a id="__codelineno-46-75" name="__codelineno-46-75"></a>    <span class="k">return</span> <span class="n">orders_from_tips</span><span class="p">(</span><span class="n">tips_df</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="s2">"records"</span><span class="p">))</span>
+<a id="__codelineno-46-76" name="__codelineno-46-76"></a>
+<a id="__codelineno-46-77" name="__codelineno-46-77"></a>
+<a id="__codelineno-46-78" name="__codelineno-46-78"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">to_order</span><span class="p">(</span><span class="n">raw</span><span class="p">):</span>
+</span><a id="__codelineno-46-79" name="__codelineno-46-79"></a><span class="w">    </span><span class="sd">"""RawOrder -&gt; Order: день і прийом їжі обчислюються з мітки часу."""</span>
+<a id="__codelineno-46-80" name="__codelineno-46-80"></a>    <span class="k">return</span> <span class="n">Order</span><span class="p">(</span>
+<a id="__codelineno-46-81" name="__codelineno-46-81"></a>        <span class="n">total_bill</span><span class="o">=</span><span class="n">raw</span><span class="o">.</span><span class="n">total_bill</span><span class="p">,</span>
+<a id="__codelineno-46-82" name="__codelineno-46-82"></a>        <span class="n">tip</span><span class="o">=</span><span class="n">raw</span><span class="o">.</span><span class="n">tip</span><span class="p">,</span>
+<a id="__codelineno-46-83" name="__codelineno-46-83"></a>        <span class="n">day</span><span class="o">=</span><span class="n">day_from_timestamp</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="p">),</span>
+<a id="__codelineno-46-84" name="__codelineno-46-84"></a>        <span class="n">time</span><span class="o">=</span><span class="n">meal_type_from_hour</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">hour</span><span class="p">),</span>
+<a id="__codelineno-46-85" name="__codelineno-46-85"></a>        <span class="n">size</span><span class="o">=</span><span class="n">raw</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+<a id="__codelineno-46-86" name="__codelineno-46-86"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">reports/report.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-47-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-47-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-47-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-47-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-47-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-47-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-47-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-47-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-47-10">10</a></span>
-<span class="normal"><a href="#__codelineno-47-11">11</a></span>
-<span class="normal"><a href="#__codelineno-47-12">12</a></span>
-<span class="normal"><a href="#__codelineno-47-13">13</a></span>
-<span class="normal"><a href="#__codelineno-47-14">14</a></span>
-<span class="normal"><a href="#__codelineno-47-15">15</a></span>
-<span class="normal"><a href="#__codelineno-47-16">16</a></span>
-<span class="normal"><a href="#__codelineno-47-17">17</a></span>
-<span class="normal"><a href="#__codelineno-47-18">18</a></span>
-<span class="normal"><a href="#__codelineno-47-19">19</a></span>
-<span class="normal"><a href="#__codelineno-47-20">20</a></span>
-<span class="normal"><a href="#__codelineno-47-21">21</a></span>
-<span class="normal"><a href="#__codelineno-47-22">22</a></span>
-<span class="normal"><a href="#__codelineno-47-23">23</a></span>
-<span class="normal"><a href="#__codelineno-47-24">24</a></span>
-<span class="normal"><a href="#__codelineno-47-25">25</a></span>
-<span class="normal"><a href="#__codelineno-47-26">26</a></span>
-<span class="normal"><a href="#__codelineno-47-27">27</a></span>
-<span class="normal"><a href="#__codelineno-47-28">28</a></span>
-<span class="normal"><a href="#__codelineno-47-29">29</a></span>
-<span class="normal"><a href="#__codelineno-47-30">30</a></span>
-<span class="normal"><a href="#__codelineno-47-31">31</a></span>
-<span class="normal"><a href="#__codelineno-47-32">32</a></span>
-<span class="normal"><a href="#__codelineno-47-33">33</a></span>
-<span class="normal"><a href="#__codelineno-47-34">34</a></span>
-<span class="normal"><a href="#__codelineno-47-35">35</a></span>
-<span class="normal"><a href="#__codelineno-47-36">36</a></span>
-<span class="normal"><a href="#__codelineno-47-37">37</a></span>
-<span class="normal"><a href="#__codelineno-47-38">38</a></span>
-<span class="normal"><a href="#__codelineno-47-39">39</a></span>
-<span class="normal"><a href="#__codelineno-47-40">40</a></span>
-<span class="normal"><a href="#__codelineno-47-41">41</a></span>
-<span class="normal"><a href="#__codelineno-47-42">42</a></span>
-<span class="normal"><a href="#__codelineno-47-43">43</a></span>
-<span class="normal"><a href="#__codelineno-47-44">44</a></span>
-<span class="normal"><a href="#__codelineno-47-45">45</a></span>
-<span class="normal"><a href="#__codelineno-47-46">46</a></span>
-<span class="normal"><a href="#__codelineno-47-47">47</a></span>
-<span class="normal"><a href="#__codelineno-47-48">48</a></span>
-<span class="normal"><a href="#__codelineno-47-49">49</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="sd">"""Звіт кафе: функції з уроку 8, тепер в окремому модулі."""</span>
-<a id="__codelineno-47-2" name="__codelineno-47-2"></a><span class="hll"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
-</span><a id="__codelineno-47-3" name="__codelineno-47-3"></a>
-<a id="__codelineno-47-4" name="__codelineno-47-4"></a><span class="hll"><span class="kn">from</span><span class="w"> </span><span class="nn">rules.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">DAYS</span>
-</span><a id="__codelineno-47-5" name="__codelineno-47-5"></a>
-<a id="__codelineno-47-6" name="__codelineno-47-6"></a>
-<a id="__codelineno-47-7" name="__codelineno-47-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">count_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">):</span>
-<a id="__codelineno-47-8" name="__codelineno-47-8"></a><span class="hll"><span class="w">    </span><span class="sd">"""Кількість чеків у кожен день."""</span>
-</span><a id="__codelineno-47-9" name="__codelineno-47-9"></a>    <span class="k">return</span> <span class="n">Counter</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">day</span> <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">)</span>
-<a id="__codelineno-47-10" name="__codelineno-47-10"></a>
-<a id="__codelineno-47-11" name="__codelineno-47-11"></a>
-<a id="__codelineno-47-12" name="__codelineno-47-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">revenue_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">):</span>
-<a id="__codelineno-47-13" name="__codelineno-47-13"></a><span class="w">    </span><span class="sd">"""Сума чеків за кожен день."""</span>
-<a id="__codelineno-47-14" name="__codelineno-47-14"></a>    <span class="n">revenue</span> <span class="o">=</span> <span class="p">{}</span>
-<a id="__codelineno-47-15" name="__codelineno-47-15"></a>    <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">:</span>
-<a id="__codelineno-47-16" name="__codelineno-47-16"></a>        <span class="n">revenue</span><span class="p">[</span><span class="n">order</span><span class="o">.</span><span class="n">day</span><span class="p">]</span> <span class="o">=</span> <span class="n">revenue</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">order</span><span class="o">.</span><span class="n">total_bill</span>
-<a id="__codelineno-47-17" name="__codelineno-47-17"></a>    <span class="k">return</span> <span class="n">revenue</span>
-<a id="__codelineno-47-18" name="__codelineno-47-18"></a>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">reports/report.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1">  1</a></span>
+<span class="normal"><a href="#__codelineno-47-2">  2</a></span>
+<span class="normal"><a href="#__codelineno-47-3">  3</a></span>
+<span class="normal"><a href="#__codelineno-47-4">  4</a></span>
+<span class="normal"><a href="#__codelineno-47-5">  5</a></span>
+<span class="normal"><a href="#__codelineno-47-6">  6</a></span>
+<span class="normal"><a href="#__codelineno-47-7">  7</a></span>
+<span class="normal"><a href="#__codelineno-47-8">  8</a></span>
+<span class="normal"><a href="#__codelineno-47-9">  9</a></span>
+<span class="normal"><a href="#__codelineno-47-10"> 10</a></span>
+<span class="normal"><a href="#__codelineno-47-11"> 11</a></span>
+<span class="normal"><a href="#__codelineno-47-12"> 12</a></span>
+<span class="normal"><a href="#__codelineno-47-13"> 13</a></span>
+<span class="normal"><a href="#__codelineno-47-14"> 14</a></span>
+<span class="normal"><a href="#__codelineno-47-15"> 15</a></span>
+<span class="normal"><a href="#__codelineno-47-16"> 16</a></span>
+<span class="normal"><a href="#__codelineno-47-17"> 17</a></span>
+<span class="normal"><a href="#__codelineno-47-18"> 18</a></span>
+<span class="normal"><a href="#__codelineno-47-19"> 19</a></span>
+<span class="normal"><a href="#__codelineno-47-20"> 20</a></span>
+<span class="normal"><a href="#__codelineno-47-21"> 21</a></span>
+<span class="normal"><a href="#__codelineno-47-22"> 22</a></span>
+<span class="normal"><a href="#__codelineno-47-23"> 23</a></span>
+<span class="normal"><a href="#__codelineno-47-24"> 24</a></span>
+<span class="normal"><a href="#__codelineno-47-25"> 25</a></span>
+<span class="normal"><a href="#__codelineno-47-26"> 26</a></span>
+<span class="normal"><a href="#__codelineno-47-27"> 27</a></span>
+<span class="normal"><a href="#__codelineno-47-28"> 28</a></span>
+<span class="normal"><a href="#__codelineno-47-29"> 29</a></span>
+<span class="normal"><a href="#__codelineno-47-30"> 30</a></span>
+<span class="normal"><a href="#__codelineno-47-31"> 31</a></span>
+<span class="normal"><a href="#__codelineno-47-32"> 32</a></span>
+<span class="normal"><a href="#__codelineno-47-33"> 33</a></span>
+<span class="normal"><a href="#__codelineno-47-34"> 34</a></span>
+<span class="normal"><a href="#__codelineno-47-35"> 35</a></span>
+<span class="normal"><a href="#__codelineno-47-36"> 36</a></span>
+<span class="normal"><a href="#__codelineno-47-37"> 37</a></span>
+<span class="normal"><a href="#__codelineno-47-38"> 38</a></span>
+<span class="normal"><a href="#__codelineno-47-39"> 39</a></span>
+<span class="normal"><a href="#__codelineno-47-40"> 40</a></span>
+<span class="normal"><a href="#__codelineno-47-41"> 41</a></span>
+<span class="normal"><a href="#__codelineno-47-42"> 42</a></span>
+<span class="normal"><a href="#__codelineno-47-43"> 43</a></span>
+<span class="normal"><a href="#__codelineno-47-44"> 44</a></span>
+<span class="normal"><a href="#__codelineno-47-45"> 45</a></span>
+<span class="normal"><a href="#__codelineno-47-46"> 46</a></span>
+<span class="normal"><a href="#__codelineno-47-47"> 47</a></span>
+<span class="normal"><a href="#__codelineno-47-48"> 48</a></span>
+<span class="normal"><a href="#__codelineno-47-49"> 49</a></span>
+<span class="normal"><a href="#__codelineno-47-50"> 50</a></span>
+<span class="normal"><a href="#__codelineno-47-51"> 51</a></span>
+<span class="normal"><a href="#__codelineno-47-52"> 52</a></span>
+<span class="normal"><a href="#__codelineno-47-53"> 53</a></span>
+<span class="normal"><a href="#__codelineno-47-54"> 54</a></span>
+<span class="normal"><a href="#__codelineno-47-55"> 55</a></span>
+<span class="normal"><a href="#__codelineno-47-56"> 56</a></span>
+<span class="normal"><a href="#__codelineno-47-57"> 57</a></span>
+<span class="normal"><a href="#__codelineno-47-58"> 58</a></span>
+<span class="normal"><a href="#__codelineno-47-59"> 59</a></span>
+<span class="normal"><a href="#__codelineno-47-60"> 60</a></span>
+<span class="normal"><a href="#__codelineno-47-61"> 61</a></span>
+<span class="normal"><a href="#__codelineno-47-62"> 62</a></span>
+<span class="normal"><a href="#__codelineno-47-63"> 63</a></span>
+<span class="normal"><a href="#__codelineno-47-64"> 64</a></span>
+<span class="normal"><a href="#__codelineno-47-65"> 65</a></span>
+<span class="normal"><a href="#__codelineno-47-66"> 66</a></span>
+<span class="normal"><a href="#__codelineno-47-67"> 67</a></span>
+<span class="normal"><a href="#__codelineno-47-68"> 68</a></span>
+<span class="normal"><a href="#__codelineno-47-69"> 69</a></span>
+<span class="normal"><a href="#__codelineno-47-70"> 70</a></span>
+<span class="normal"><a href="#__codelineno-47-71"> 71</a></span>
+<span class="normal"><a href="#__codelineno-47-72"> 72</a></span>
+<span class="normal"><a href="#__codelineno-47-73"> 73</a></span>
+<span class="normal"><a href="#__codelineno-47-74"> 74</a></span>
+<span class="normal"><a href="#__codelineno-47-75"> 75</a></span>
+<span class="normal"><a href="#__codelineno-47-76"> 76</a></span>
+<span class="normal"><a href="#__codelineno-47-77"> 77</a></span>
+<span class="normal"><a href="#__codelineno-47-78"> 78</a></span>
+<span class="normal"><a href="#__codelineno-47-79"> 79</a></span>
+<span class="normal"><a href="#__codelineno-47-80"> 80</a></span>
+<span class="normal"><a href="#__codelineno-47-81"> 81</a></span>
+<span class="normal"><a href="#__codelineno-47-82"> 82</a></span>
+<span class="normal"><a href="#__codelineno-47-83"> 83</a></span>
+<span class="normal"><a href="#__codelineno-47-84"> 84</a></span>
+<span class="normal"><a href="#__codelineno-47-85"> 85</a></span>
+<span class="normal"><a href="#__codelineno-47-86"> 86</a></span>
+<span class="normal"><a href="#__codelineno-47-87"> 87</a></span>
+<span class="normal"><a href="#__codelineno-47-88"> 88</a></span>
+<span class="normal"><a href="#__codelineno-47-89"> 89</a></span>
+<span class="normal"><a href="#__codelineno-47-90"> 90</a></span>
+<span class="normal"><a href="#__codelineno-47-91"> 91</a></span>
+<span class="normal"><a href="#__codelineno-47-92"> 92</a></span>
+<span class="normal"><a href="#__codelineno-47-93"> 93</a></span>
+<span class="normal"><a href="#__codelineno-47-94"> 94</a></span>
+<span class="normal"><a href="#__codelineno-47-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-47-96"> 96</a></span>
+<span class="normal"><a href="#__codelineno-47-97"> 97</a></span>
+<span class="normal"><a href="#__codelineno-47-98"> 98</a></span>
+<span class="normal"><a href="#__codelineno-47-99"> 99</a></span>
+<span class="normal"><a href="#__codelineno-47-100">100</a></span>
+<span class="normal"><a href="#__codelineno-47-101">101</a></span>
+<span class="normal"><a href="#__codelineno-47-102">102</a></span>
+<span class="normal"><a href="#__codelineno-47-103">103</a></span>
+<span class="normal"><a href="#__codelineno-47-104">104</a></span>
+<span class="normal"><a href="#__codelineno-47-105">105</a></span>
+<span class="normal"><a href="#__codelineno-47-106">106</a></span>
+<span class="normal"><a href="#__codelineno-47-107">107</a></span>
+<span class="normal"><a href="#__codelineno-47-108">108</a></span>
+<span class="normal"><a href="#__codelineno-47-109">109</a></span>
+<span class="normal"><a href="#__codelineno-47-110">110</a></span>
+<span class="normal"><a href="#__codelineno-47-111">111</a></span>
+<span class="normal"><a href="#__codelineno-47-112">112</a></span>
+<span class="normal"><a href="#__codelineno-47-113">113</a></span>
+<span class="normal"><a href="#__codelineno-47-114">114</a></span>
+<span class="normal"><a href="#__codelineno-47-115">115</a></span>
+<span class="normal"><a href="#__codelineno-47-116">116</a></span>
+<span class="normal"><a href="#__codelineno-47-117">117</a></span>
+<span class="normal"><a href="#__codelineno-47-118">118</a></span>
+<span class="normal"><a href="#__codelineno-47-119">119</a></span>
+<span class="normal"><a href="#__codelineno-47-120">120</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="sd">"""Звіт кафе: функції з уроку 8, тепер в окремому модулі."""</span>
+<a id="__codelineno-47-2" name="__codelineno-47-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-47-3" name="__codelineno-47-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<a id="__codelineno-47-4" name="__codelineno-47-4"></a>
+<a id="__codelineno-47-5" name="__codelineno-47-5"></a><span class="hll"><span class="kn">from</span><span class="w"> </span><span class="nn">prettytable</span><span class="w"> </span><span class="kn">import</span> <span class="n">PrettyTable</span>   <span class="c1"># стороння бібліотека: pip install prettytable</span>
+</span><a id="__codelineno-47-6" name="__codelineno-47-6"></a>
+<a id="__codelineno-47-7" name="__codelineno-47-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rules.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">DAYS</span>
+<a id="__codelineno-47-8" name="__codelineno-47-8"></a>
+<a id="__codelineno-47-9" name="__codelineno-47-9"></a><span class="c1"># ANSI-коди: спецсимволи, які термінал розуміє як «зміни колір». Без бібліотек.</span>
+<a id="__codelineno-47-10" name="__codelineno-47-10"></a><span class="hll"><span class="n">GREEN</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[32m"</span>
+</span><a id="__codelineno-47-11" name="__codelineno-47-11"></a><span class="n">RED</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[31m"</span>
+<a id="__codelineno-47-12" name="__codelineno-47-12"></a><span class="n">BOLD</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[1m"</span>
+<a id="__codelineno-47-13" name="__codelineno-47-13"></a><span class="n">RESET</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\033</span><span class="s2">[0m"</span>   <span class="c1"># повернути звичайний колір — інакше пофарбується все далі</span>
+<a id="__codelineno-47-14" name="__codelineno-47-14"></a>
+<a id="__codelineno-47-15" name="__codelineno-47-15"></a>
+<a id="__codelineno-47-16" name="__codelineno-47-16"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">paint</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="n">codes</span><span class="p">):</span>
+</span><a id="__codelineno-47-17" name="__codelineno-47-17"></a><span class="w">    </span><span class="sd">"""Обгортає текст ANSI-кодами: paint("пт", GREEN, BOLD) → зелене жирне «пт»."""</span>
+<a id="__codelineno-47-18" name="__codelineno-47-18"></a>    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">codes</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">+</span> <span class="n">RESET</span>
 <a id="__codelineno-47-19" name="__codelineno-47-19"></a>
-<a id="__codelineno-47-20" name="__codelineno-47-20"></a><span class="k">def</span><span class="w"> </span><span class="nf">best_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">):</span>
-<a id="__codelineno-47-21" name="__codelineno-47-21"></a><span class="w">    </span><span class="sd">"""День з найбільшим виторгом."""</span>
-<a id="__codelineno-47-22" name="__codelineno-47-22"></a>    <span class="n">best</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-47-23" name="__codelineno-47-23"></a>    <span class="k">for</span> <span class="n">day</span><span class="p">,</span> <span class="n">amount</span> <span class="ow">in</span> <span class="n">revenue</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-<a id="__codelineno-47-24" name="__codelineno-47-24"></a>        <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="n">revenue</span><span class="p">[</span><span class="n">best</span><span class="p">]:</span>
-<a id="__codelineno-47-25" name="__codelineno-47-25"></a>            <span class="n">best</span> <span class="o">=</span> <span class="n">day</span>
-<a id="__codelineno-47-26" name="__codelineno-47-26"></a>    <span class="k">return</span> <span class="n">best</span>
-<a id="__codelineno-47-27" name="__codelineno-47-27"></a>
-<a id="__codelineno-47-28" name="__codelineno-47-28"></a>
-<a id="__codelineno-47-29" name="__codelineno-47-29"></a><span class="k">def</span><span class="w"> </span><span class="nf">print_report</span><span class="p">(</span><span class="n">orders</span><span class="p">):</span>
-<a id="__codelineno-47-30" name="__codelineno-47-30"></a><span class="w">    </span><span class="sd">"""Друкує звіт кафе за списком чеків."""</span>
-<a id="__codelineno-47-31" name="__codelineno-47-31"></a>    <span class="n">counts</span> <span class="o">=</span> <span class="n">count_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
-<a id="__codelineno-47-32" name="__codelineno-47-32"></a>    <span class="n">revenue</span> <span class="o">=</span> <span class="n">revenue_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
-<a id="__codelineno-47-33" name="__codelineno-47-33"></a><span class="hll">    <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">DAYS</span><span class="p">:</span>
-</span><a id="__codelineno-47-34" name="__codelineno-47-34"></a>        <span class="k">if</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">revenue</span><span class="p">:</span>
-<a id="__codelineno-47-35" name="__codelineno-47-35"></a>            <span class="n">average</span> <span class="o">=</span> <span class="n">revenue</span><span class="p">[</span><span class="n">day</span><span class="p">]</span> <span class="o">/</span> <span class="n">counts</span><span class="p">[</span><span class="n">day</span><span class="p">]</span>
-<a id="__codelineno-47-36" name="__codelineno-47-36"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">day</span><span class="si">}</span><span class="s2"> — чеків: </span><span class="si">{</span><span class="n">counts</span><span class="p">[</span><span class="n">day</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">, виторг: </span><span class="si">{</span><span class="n">revenue</span><span class="p">[</span><span class="n">day</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;9.2f</span><span class="si">}</span><span class="s2">, середній: </span><span class="si">{</span><span class="n">average</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-47-37" name="__codelineno-47-37"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Найкращий день:"</span><span class="p">,</span> <span class="n">best_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">))</span>
-<a id="__codelineno-47-38" name="__codelineno-47-38"></a><span class="hll">    <span class="nb">print</span><span class="p">(</span><span class="s2">"За прийомом їжі:"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">Counter</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">time</span> <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">)</span><span class="o">.</span><span class="n">most_common</span><span class="p">()))</span>
-</span><a id="__codelineno-47-39" name="__codelineno-47-39"></a>
-<a id="__codelineno-47-40" name="__codelineno-47-40"></a>
-<a id="__codelineno-47-41" name="__codelineno-47-41"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-<a id="__codelineno-47-42" name="__codelineno-47-42"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">orders.orders</span><span class="w"> </span><span class="kn">import</span> <span class="n">Order</span>
-<a id="__codelineno-47-43" name="__codelineno-47-43"></a>
-<a id="__codelineno-47-44" name="__codelineno-47-44"></a>    <span class="n">demo</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-47-45" name="__codelineno-47-45"></a>        <span class="n">Order</span><span class="p">(</span><span class="mf">540.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="s2">"пт"</span><span class="p">,</span> <span class="s2">"вечеря"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
-<a id="__codelineno-47-46" name="__codelineno-47-46"></a>        <span class="n">Order</span><span class="p">(</span><span class="mf">320.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="s2">"пт"</span><span class="p">,</span> <span class="s2">"обід"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-<a id="__codelineno-47-47" name="__codelineno-47-47"></a>        <span class="n">Order</span><span class="p">(</span><span class="mf">980.0</span><span class="p">,</span> <span class="mf">120.0</span><span class="p">,</span> <span class="s2">"сб"</span><span class="p">,</span> <span class="s2">"вечеря"</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
-<a id="__codelineno-47-48" name="__codelineno-47-48"></a>    <span class="p">]</span>
-<a id="__codelineno-47-49" name="__codelineno-47-49"></a>    <span class="n">print_report</span><span class="p">(</span><span class="n">demo</span><span class="p">)</span>
+<a id="__codelineno-47-20" name="__codelineno-47-20"></a>
+<a id="__codelineno-47-21" name="__codelineno-47-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">count_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">):</span>
+<a id="__codelineno-47-22" name="__codelineno-47-22"></a><span class="w">    </span><span class="sd">"""Кількість чеків у кожен день."""</span>
+<a id="__codelineno-47-23" name="__codelineno-47-23"></a><span class="hll">    <span class="k">return</span> <span class="n">Counter</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">day</span> <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">)</span>
+</span><a id="__codelineno-47-24" name="__codelineno-47-24"></a>
+<a id="__codelineno-47-25" name="__codelineno-47-25"></a>
+<a id="__codelineno-47-26" name="__codelineno-47-26"></a><span class="k">def</span><span class="w"> </span><span class="nf">revenue_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">):</span>
+<a id="__codelineno-47-27" name="__codelineno-47-27"></a><span class="w">    </span><span class="sd">"""Сума чеків за кожен день."""</span>
+<a id="__codelineno-47-28" name="__codelineno-47-28"></a>    <span class="n">revenue</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-47-29" name="__codelineno-47-29"></a>    <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">:</span>
+<a id="__codelineno-47-30" name="__codelineno-47-30"></a>        <span class="n">revenue</span><span class="p">[</span><span class="n">order</span><span class="o">.</span><span class="n">day</span><span class="p">]</span> <span class="o">=</span> <span class="n">revenue</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">order</span><span class="o">.</span><span class="n">total_bill</span>
+<a id="__codelineno-47-31" name="__codelineno-47-31"></a>    <span class="k">return</span> <span class="n">revenue</span>
+<a id="__codelineno-47-32" name="__codelineno-47-32"></a>
+<a id="__codelineno-47-33" name="__codelineno-47-33"></a>
+<a id="__codelineno-47-34" name="__codelineno-47-34"></a><span class="k">def</span><span class="w"> </span><span class="nf">best_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">):</span>
+<a id="__codelineno-47-35" name="__codelineno-47-35"></a><span class="w">    </span><span class="sd">"""День з найбільшим виторгом."""</span>
+<a id="__codelineno-47-36" name="__codelineno-47-36"></a>    <span class="n">best</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-47-37" name="__codelineno-47-37"></a>    <span class="k">for</span> <span class="n">day</span><span class="p">,</span> <span class="n">amount</span> <span class="ow">in</span> <span class="n">revenue</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-47-38" name="__codelineno-47-38"></a>        <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="n">revenue</span><span class="p">[</span><span class="n">best</span><span class="p">]:</span>
+<a id="__codelineno-47-39" name="__codelineno-47-39"></a>            <span class="n">best</span> <span class="o">=</span> <span class="n">day</span>
+<a id="__codelineno-47-40" name="__codelineno-47-40"></a>    <span class="k">return</span> <span class="n">best</span>
+<a id="__codelineno-47-41" name="__codelineno-47-41"></a>
+<a id="__codelineno-47-42" name="__codelineno-47-42"></a>
+<a id="__codelineno-47-43" name="__codelineno-47-43"></a><span class="k">def</span><span class="w"> </span><span class="nf">worst_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">):</span>
+<a id="__codelineno-47-44" name="__codelineno-47-44"></a><span class="w">    </span><span class="sd">"""День з найменшим виторгом."""</span>
+<a id="__codelineno-47-45" name="__codelineno-47-45"></a>    <span class="n">worst</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-47-46" name="__codelineno-47-46"></a>    <span class="k">for</span> <span class="n">day</span><span class="p">,</span> <span class="n">amount</span> <span class="ow">in</span> <span class="n">revenue</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-47-47" name="__codelineno-47-47"></a>        <span class="k">if</span> <span class="n">worst</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">amount</span> <span class="o">&lt;</span> <span class="n">revenue</span><span class="p">[</span><span class="n">worst</span><span class="p">]:</span>
+<a id="__codelineno-47-48" name="__codelineno-47-48"></a>            <span class="n">worst</span> <span class="o">=</span> <span class="n">day</span>
+<a id="__codelineno-47-49" name="__codelineno-47-49"></a>    <span class="k">return</span> <span class="n">worst</span>
+<a id="__codelineno-47-50" name="__codelineno-47-50"></a>
+<a id="__codelineno-47-51" name="__codelineno-47-51"></a>
+<a id="__codelineno-47-52" name="__codelineno-47-52"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">report_table</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+</span><a id="__codelineno-47-53" name="__codelineno-47-53"></a><span class="w">    </span><span class="sd">"""Таблиця по днях тижня: день, кількість чеків, виторг, середній чек.</span>
+<a id="__codelineno-47-54" name="__codelineno-47-54"></a>
+<a id="__codelineno-47-55" name="__codelineno-47-55"></a><span class="sd">    color=True — найкращий день зеленим, найгірший червоним (ANSI-коди).</span>
+<a id="__codelineno-47-56" name="__codelineno-47-56"></a><span class="sd">    """</span>
+<a id="__codelineno-47-57" name="__codelineno-47-57"></a>    <span class="n">counts</span> <span class="o">=</span> <span class="n">count_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
+<a id="__codelineno-47-58" name="__codelineno-47-58"></a>    <span class="n">revenue</span> <span class="o">=</span> <span class="n">revenue_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
+<a id="__codelineno-47-59" name="__codelineno-47-59"></a>    <span class="n">best</span><span class="p">,</span> <span class="n">worst</span> <span class="o">=</span> <span class="n">best_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">),</span> <span class="n">worst_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">)</span>
+<a id="__codelineno-47-60" name="__codelineno-47-60"></a>
+<a id="__codelineno-47-61" name="__codelineno-47-61"></a>    <span class="n">table</span> <span class="o">=</span> <span class="n">PrettyTable</span><span class="p">()</span>
+<a id="__codelineno-47-62" name="__codelineno-47-62"></a>    <span class="n">table</span><span class="o">.</span><span class="n">field_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"День"</span><span class="p">,</span> <span class="s2">"Чеків"</span><span class="p">,</span> <span class="s2">"Виторг"</span><span class="p">,</span> <span class="s2">"Середній чек"</span><span class="p">]</span>    <span class="c1"># назви стовпців</span>
+<a id="__codelineno-47-63" name="__codelineno-47-63"></a><span class="hll">    <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">DAYS</span><span class="p">:</span>                                                  <span class="c1"># порядок днів — з rules</span>
+</span><a id="__codelineno-47-64" name="__codelineno-47-64"></a>        <span class="k">if</span> <span class="n">day</span> <span class="ow">in</span> <span class="n">revenue</span><span class="p">:</span>
+<a id="__codelineno-47-65" name="__codelineno-47-65"></a>            <span class="n">average</span> <span class="o">=</span> <span class="n">revenue</span><span class="p">[</span><span class="n">day</span><span class="p">]</span> <span class="o">/</span> <span class="n">counts</span><span class="p">[</span><span class="n">day</span><span class="p">]</span>
+<a id="__codelineno-47-66" name="__codelineno-47-66"></a>            <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">day</span><span class="p">,</span> <span class="n">counts</span><span class="p">[</span><span class="n">day</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">revenue</span><span class="p">[</span><span class="n">day</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">average</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+<a id="__codelineno-47-67" name="__codelineno-47-67"></a>            <span class="k">if</span> <span class="n">color</span> <span class="ow">and</span> <span class="n">day</span> <span class="o">==</span> <span class="n">best</span><span class="p">:</span>
+<a id="__codelineno-47-68" name="__codelineno-47-68"></a><span class="hll">                <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">paint</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">GREEN</span><span class="p">,</span> <span class="n">BOLD</span><span class="p">)</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>     <span class="c1"># фарбуємо кожну клітинку</span>
+</span><a id="__codelineno-47-69" name="__codelineno-47-69"></a>            <span class="k">elif</span> <span class="n">color</span> <span class="ow">and</span> <span class="n">day</span> <span class="o">==</span> <span class="n">worst</span> <span class="ow">and</span> <span class="n">worst</span> <span class="o">!=</span> <span class="n">best</span><span class="p">:</span>
+<a id="__codelineno-47-70" name="__codelineno-47-70"></a>                <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">paint</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">RED</span><span class="p">)</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>
+<a id="__codelineno-47-71" name="__codelineno-47-71"></a>            <span class="n">table</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>                                        <span class="c1"># один рядок</span>
+<a id="__codelineno-47-72" name="__codelineno-47-72"></a>    <span class="n">table</span><span class="o">.</span><span class="n">align</span><span class="p">[</span><span class="s2">"День"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"l"</span>                                         <span class="c1"># текст — ліворуч</span>
+<a id="__codelineno-47-73" name="__codelineno-47-73"></a>    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Чеків"</span><span class="p">,</span> <span class="s2">"Виторг"</span><span class="p">,</span> <span class="s2">"Середній чек"</span><span class="p">]:</span>
+<a id="__codelineno-47-74" name="__codelineno-47-74"></a>        <span class="n">table</span><span class="o">.</span><span class="n">align</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"r"</span>                                     <span class="c1"># числа — праворуч</span>
+<a id="__codelineno-47-75" name="__codelineno-47-75"></a>    <span class="k">return</span> <span class="n">table</span>
+<a id="__codelineno-47-76" name="__codelineno-47-76"></a>
+<a id="__codelineno-47-77" name="__codelineno-47-77"></a>
+<a id="__codelineno-47-78" name="__codelineno-47-78"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">meal_table</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">bar_width</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+</span><a id="__codelineno-47-79" name="__codelineno-47-79"></a><span class="w">    </span><span class="sd">"""Таблиця за прийомом їжі: чеків, частка (зі смужкою), виторг, середній чек.</span>
+<a id="__codelineno-47-80" name="__codelineno-47-80"></a>
+<a id="__codelineno-47-81" name="__codelineno-47-81"></a><span class="sd">    Рядки — від найчастішого прийому їжі до найрідшого (Counter.most_common).</span>
+<a id="__codelineno-47-82" name="__codelineno-47-82"></a><span class="sd">    Смужка █ — частка чеків: 50 % → половина з bar_width символів.</span>
+<a id="__codelineno-47-83" name="__codelineno-47-83"></a><span class="sd">    """</span>
+<a id="__codelineno-47-84" name="__codelineno-47-84"></a>    <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">time</span> <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">)</span>
+<a id="__codelineno-47-85" name="__codelineno-47-85"></a>    <span class="n">revenue</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-47-86" name="__codelineno-47-86"></a>    <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">orders</span><span class="p">:</span>
+<a id="__codelineno-47-87" name="__codelineno-47-87"></a>        <span class="n">revenue</span><span class="p">[</span><span class="n">order</span><span class="o">.</span><span class="n">time</span><span class="p">]</span> <span class="o">=</span> <span class="n">revenue</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">order</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">order</span><span class="o">.</span><span class="n">total_bill</span>
+<a id="__codelineno-47-88" name="__codelineno-47-88"></a>
+<a id="__codelineno-47-89" name="__codelineno-47-89"></a>    <span class="n">table</span> <span class="o">=</span> <span class="n">PrettyTable</span><span class="p">()</span>
+<a id="__codelineno-47-90" name="__codelineno-47-90"></a>    <span class="n">table</span><span class="o">.</span><span class="n">field_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Прийом їжі"</span><span class="p">,</span> <span class="s2">"Чеків"</span><span class="p">,</span> <span class="s2">"Частка"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"Виторг"</span><span class="p">,</span> <span class="s2">"Середній чек"</span><span class="p">]</span>
+<a id="__codelineno-47-91" name="__codelineno-47-91"></a>    <span class="k">for</span> <span class="n">time</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">most_common</span><span class="p">():</span>
+<a id="__codelineno-47-92" name="__codelineno-47-92"></a>        <span class="n">share</span> <span class="o">=</span> <span class="n">count</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
+<a id="__codelineno-47-93" name="__codelineno-47-93"></a><span class="hll">        <span class="n">bar</span> <span class="o">=</span> <span class="s2">"█"</span> <span class="o">*</span> <span class="nb">round</span><span class="p">(</span><span class="n">share</span> <span class="o">*</span> <span class="n">bar_width</span><span class="p">)</span>
+</span><a id="__codelineno-47-94" name="__codelineno-47-94"></a>        <span class="n">table</span><span class="o">.</span><span class="n">add_row</span><span class="p">([</span><span class="n">time</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">share</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">bar</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">revenue</span><span class="p">[</span><span class="n">time</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">revenue</span><span class="p">[</span><span class="n">time</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
+<a id="__codelineno-47-95" name="__codelineno-47-95"></a>    <span class="n">table</span><span class="o">.</span><span class="n">align</span> <span class="o">=</span> <span class="s2">"r"</span>                                                 <span class="c1"># числа — праворуч</span>
+<a id="__codelineno-47-96" name="__codelineno-47-96"></a>    <span class="n">table</span><span class="o">.</span><span class="n">align</span><span class="p">[</span><span class="s2">"Прийом їжі"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"l"</span>                                   <span class="c1"># текст і смужка — ліворуч</span>
+<a id="__codelineno-47-97" name="__codelineno-47-97"></a>    <span class="n">table</span><span class="o">.</span><span class="n">align</span><span class="p">[</span><span class="s2">""</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"l"</span>
+<a id="__codelineno-47-98" name="__codelineno-47-98"></a>    <span class="k">return</span> <span class="n">table</span>
+<a id="__codelineno-47-99" name="__codelineno-47-99"></a>
+<a id="__codelineno-47-100" name="__codelineno-47-100"></a>
+<a id="__codelineno-47-101" name="__codelineno-47-101"></a><span class="k">def</span><span class="w"> </span><span class="nf">print_report</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-47-102" name="__codelineno-47-102"></a><span class="w">    </span><span class="sd">"""Друкує звіт кафе за списком чеків.</span>
+<a id="__codelineno-47-103" name="__codelineno-47-103"></a>
+<a id="__codelineno-47-104" name="__codelineno-47-104"></a><span class="sd">    color=None — визначити самому: колір лише тоді, коли вивід іде в термінал.</span>
+<a id="__codelineno-47-105" name="__codelineno-47-105"></a><span class="sd">    При `python main.py &gt; report.txt` чи в тестах isatty() дає False — і коди \\033[...m у текст не потрапляють.</span>
+<a id="__codelineno-47-106" name="__codelineno-47-106"></a><span class="sd">    """</span>
+<a id="__codelineno-47-107" name="__codelineno-47-107"></a>    <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-47-108" name="__codelineno-47-108"></a><span class="hll">        <span class="n">color</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">isatty</span><span class="p">()</span>
+</span><a id="__codelineno-47-109" name="__codelineno-47-109"></a>    <span class="n">best</span> <span class="o">=</span> <span class="n">best_day</span><span class="p">(</span><span class="n">revenue_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">))</span>
+<a id="__codelineno-47-110" name="__codelineno-47-110"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">report_table</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">color</span><span class="p">))</span>
+<a id="__codelineno-47-111" name="__codelineno-47-111"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">meal_table</span><span class="p">(</span><span class="n">orders</span><span class="p">))</span>
+<a id="__codelineno-47-112" name="__codelineno-47-112"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Найкращий день:"</span><span class="p">,</span> <span class="n">paint</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">GREEN</span><span class="p">,</span> <span class="n">BOLD</span><span class="p">)</span> <span class="k">if</span> <span class="n">color</span> <span class="k">else</span> <span class="n">best</span><span class="p">)</span>
+<a id="__codelineno-47-113" name="__codelineno-47-113"></a>
+<a id="__codelineno-47-114" name="__codelineno-47-114"></a>
+<a id="__codelineno-47-115" name="__codelineno-47-115"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-47-116" name="__codelineno-47-116"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">orders.orders</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_tips_orders</span>
+<a id="__codelineno-47-117" name="__codelineno-47-117"></a>
+<a id="__codelineno-47-118" name="__codelineno-47-118"></a>    <span class="n">orders</span> <span class="o">=</span> <span class="n">load_tips_orders</span><span class="p">()</span>                    <span class="c1"># 244 чеки з seaborn tips (урок 8)</span>
+<a id="__codelineno-47-119" name="__codelineno-47-119"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Набір seaborn tips, чеків: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-47-120" name="__codelineno-47-120"></a>    <span class="n">print_report</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>Запуск з теки <code>cafe_report/</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>python<span class="w"> </span>main.py<span class="w"> </span><span class="m">2024</span><span class="w"> </span><span class="m">7</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>Звіт кафе: липень 2024, днів: 31, чеків: 86
-<a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>пн — чеків: 17, виторг:  14561.67, середній: 856.57
-<a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>вт — чеків:  9, виторг:   8332.69, середній: 925.85
-<a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>ср — чеків: 17, виторг:  14020.64, середній: 824.74
-<a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a>чт — чеків: 14, виторг:  10434.54, середній: 745.32
-<a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a>пт — чеків: 12, виторг:   8032.91, середній: 669.41
-<a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a>сб — чеків:  6, виторг:   3416.60, середній: 569.43
-<a id="__codelineno-49-8" name="__codelineno-49-8" href="#__codelineno-49-8"></a>нд — чеків: 11, виторг:  10220.77, середній: 929.16
-<a id="__codelineno-49-9" name="__codelineno-49-9" href="#__codelineno-49-9"></a>Найкращий день: пн
-<a id="__codelineno-49-10" name="__codelineno-49-10" href="#__codelineno-49-10"></a>За прийомом їжі: {'вечеря': 39, 'обід': 27, 'інше': 20}
+<a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>+------+-------+----------+--------------+
+<a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>| День | Чеків |   Виторг | Середній чек |
+<a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>+------+-------+----------+--------------+
+<a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a>| пн   |    17 | 14561.67 |       856.57 |
+<a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a>| вт   |     9 |  8332.69 |       925.85 |
+<a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a>| ср   |    17 | 14020.64 |       824.74 |
+<a id="__codelineno-49-8" name="__codelineno-49-8" href="#__codelineno-49-8"></a>| чт   |    14 | 10434.54 |       745.32 |
+<a id="__codelineno-49-9" name="__codelineno-49-9" href="#__codelineno-49-9"></a>| пт   |    12 |  8032.91 |       669.41 |
+<a id="__codelineno-49-10" name="__codelineno-49-10" href="#__codelineno-49-10"></a>| сб   |     6 |  3416.60 |       569.43 |
+<a id="__codelineno-49-11" name="__codelineno-49-11" href="#__codelineno-49-11"></a>| нд   |    11 | 10220.77 |       929.16 |
+<a id="__codelineno-49-12" name="__codelineno-49-12" href="#__codelineno-49-12"></a>+------+-------+----------+--------------+
+<a id="__codelineno-49-13" name="__codelineno-49-13" href="#__codelineno-49-13"></a>+------------+-------+--------+-----------+----------+--------------+
+<a id="__codelineno-49-14" name="__codelineno-49-14" href="#__codelineno-49-14"></a>| Прийом їжі | Чеків | Частка |           |   Виторг | Середній чек |
+<a id="__codelineno-49-15" name="__codelineno-49-15" href="#__codelineno-49-15"></a>+------------+-------+--------+-----------+----------+--------------+
+<a id="__codelineno-49-16" name="__codelineno-49-16" href="#__codelineno-49-16"></a>| вечеря     |    39 |    45% | █████████ | 28570.70 |       732.58 |
+<a id="__codelineno-49-17" name="__codelineno-49-17" href="#__codelineno-49-17"></a>| обід       |    27 |    31% | ██████    | 22942.26 |       849.71 |
+<a id="__codelineno-49-18" name="__codelineno-49-18" href="#__codelineno-49-18"></a>| інше       |    20 |    23% | █████     | 17506.86 |       875.34 |
+<a id="__codelineno-49-19" name="__codelineno-49-19" href="#__codelineno-49-19"></a>+------------+-------+--------+-----------+----------+--------------+
+<a id="__codelineno-49-20" name="__codelineno-49-20" href="#__codelineno-49-20"></a>Найкращий день: пн
 </code></pre></div>
 <p>Що відбувається в ключових рядках:</p>
 <ul>
 <li><strong><code>orders.py</code>, рядки 9 і 17</strong> — два види чека. <code>RawOrder</code> — те, що дає каса, з міткою часу. <code>Order</code> — той самий <code>NamedTuple</code>, що в уроці 8, тож функції звіту не довелося переписувати;</li>
 <li><strong>рядки 28 і 30</strong> — власний генератор із зерном і довжина періоду як різниця двох дат: <code>.days</code> у <code>timedelta</code>;</li>
 <li><strong>рядки 33–35</strong> — мітка часу = початок періоду + <code>timedelta</code> з випадковими днями, годиною роботи кафе (9–22) і хвилинами;</li>
-<li><strong>рядки 42 і 47</strong> — дві маленькі функції замість одного великого циклу: <code>in_month</code> відбирає чеки, <code>to_order</code> перетворює <code>RawOrder → Order</code> за правилами з <code>rules.py</code>;</li>
-<li><strong><code>report.py</code>, рядки 2, 4 і 8</strong> — <code>Counter</code> замінив ручний підрахунок з уроку 8. <strong>Рядок 33</strong> — порядок днів береться з <code>rules.DAYS</code>: звіт іде від понеділка до неділі, хоч би в якому порядку прийшли чеки;</li>
-<li><strong>рядки 29–38</strong> — <code>print_report</code> майже не змінилася. Вона не знає ні про касу, ні про мітки часу: її вхід — список <code>Order</code>, як і раніше.</li>
+<li><strong>рядки 42 і 78</strong> — дві маленькі функції замість одного великого циклу: <code>in_month</code> відбирає чеки, <code>to_order</code> перетворює <code>RawOrder → Order</code> за правилами з <code>rules.py</code>;</li>
+<li><strong>рядки 52 і 66</strong> — справжні чеки з уроку 8: набір <code>tips</code> з seaborn (244 чеки) перетворюється на ті самі <code>Order</code>. <strong>Рядок 72</strong> — <code>import seaborn</code> стоїть <strong>усередині</strong> функції: seaborn потрібен лише демо, а <code>main.py</code> і тести працюють без нього;</li>
+<li><strong><code>report.py</code>, рядок 5</strong> — перший <strong>сторонній пакет</strong> у проєкті, PrettyTable: окрема група імпортів між стандартною бібліотекою і модулями проєкту. <strong>Рядок 23</strong> — <code>Counter</code> замінив ручний підрахунок з уроку 8;</li>
+<li><strong>рядки 52 і 78</strong> — дві таблиці замість рядків і словника: по днях і за прийомом їжі. <strong>Рядок 63</strong> — порядок днів береться з <code>rules.DAYS</code>: звіт іде від понеділка до неділі, хоч би в якому порядку прийшли чеки. <strong>Рядок 93</strong> — смужка-графік: рядок <code>"█"</code>, помножений на число;</li>
+<li><strong>рядки 10, 16 і 68</strong> — колір без бібліотек: ANSI-коди, які термінал виконує як команду «зміни колір». Найкращий день — зелений, найгірший — червоний;</li>
+<li><strong>рядок 108</strong> — колір лише тоді, коли вивід іде в термінал (<code>sys.stdout.isatty()</code>). У файлі (<code>python main.py 2024 7 &gt; report.txt</code>) і в тестах кодів <code>\033[...m</code> не буде;</li>
+<li><strong><code>print_report</code></strong> не знає ні про касу, ні про мітки часу, ні про seaborn: її вхід — список <code>Order</code>, як і раніше.</li>
 </ul>
-<p>Модуль звіту окремо, на трьох тестових чеках:</p>
+<p>PrettyTable і seaborn — сторонні пакети, тому перед першим запуском їх ставлять з теки <code>cafe_report/</code>: <code>pip install -r requirements.txt</code>. Без цього <code>python main.py</code> впаде з <code>ModuleNotFoundError: No module named 'prettytable'</code>. Докладніше про таблиці й колір — у <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/tree/main/module_1/lessons/lesson_13_modules_stdlib/cafe_report">README проєкту</a>.</p>
+<p>Модуль звіту окремо, на 244 справжніх чеках з набору seaborn <code>tips</code> (урок 8):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>python<span class="w"> </span>-m<span class="w"> </span>reports.report
 </code></pre></div>
 <p>Перевірки проєкту — у <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/blob/main/module_1/lessons/lesson_13_modules_stdlib/cafe_report/tests/test_cafe_report.py"><code>tests/test_cafe_report.py</code></a>. Це теж модуль: він імпортує <code>rules.rules</code>, <code>orders.orders</code>, <code>reports.report</code> і <code>main</code> і перевіряє їх <code>assert</code>-ами, зокрема що <code>import reports.report</code> нічого не друкує. Запуск з теки <code>cafe_report/</code>: <code>python -m tests.test_cafe_report</code>.</p>
@@ -4698,10 +4927,10 @@
 </code></pre></div>
 <p><strong>Критерії перевірки:</strong></p>
 <ul>
-<li><code>python main.py 2024 7</code> друкує рядок, як вище, останнім;</li>
+<li><code>python main.py 2024 7</code> друкує рядок, як вище, останнім — після рядка «Найкращий день»;</li>
 <li><code>tips_by_time([])</code> повертає <code>{}</code>, а не падає;</li>
 <li>імпорт <code>statistics</code> стоїть на початку <code>reports/report.py</code>, у групі стандартної бібліотеки, над <code>from rules.rules import DAYS</code>;</li>
-<li><code>python -m reports.report</code> теж друкує рядок про чайові — для трьох тестових чеків.</li>
+<li><code>python -m reports.report</code> теж друкує рядок про чайові — для чеків seaborn <code>tips</code>.</li>
 </ul>
 <details class="tip">
 <summary>Підказка</summary>
@@ -4712,14 +4941,24 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>python<span class="w"> </span>week.py<span class="w"> </span><span class="m">2024</span>-07-15
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>Звіт кафе: тиждень з 2024-07-15 до 2024-07-21, чеків: 21
-<a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>пн — чеків:  4, виторг:   3586.74, середній: 896.68
-<a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a>ср — чеків:  4, виторг:   3609.78, середній: 902.45
-<a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a>чт — чеків:  3, виторг:   2465.85, середній: 821.95
-<a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a>пт — чеків:  5, виторг:   3284.45, середній: 656.89
-<a id="__codelineno-53-6" name="__codelineno-53-6" href="#__codelineno-53-6"></a>сб — чеків:  4, виторг:   2436.49, середній: 609.12
-<a id="__codelineno-53-7" name="__codelineno-53-7" href="#__codelineno-53-7"></a>нд — чеків:  1, виторг:   1291.95, середній: 1291.95
-<a id="__codelineno-53-8" name="__codelineno-53-8" href="#__codelineno-53-8"></a>Найкращий день: ср
-<a id="__codelineno-53-9" name="__codelineno-53-9" href="#__codelineno-53-9"></a>За прийомом їжі: {'інше': 9, 'вечеря': 8, 'обід': 4}
+<a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>+------+-------+---------+--------------+
+<a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a>| День | Чеків |  Виторг | Середній чек |
+<a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a>+------+-------+---------+--------------+
+<a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a>| пн   |     4 | 3586.74 |       896.68 |
+<a id="__codelineno-53-6" name="__codelineno-53-6" href="#__codelineno-53-6"></a>| ср   |     4 | 3609.78 |       902.45 |
+<a id="__codelineno-53-7" name="__codelineno-53-7" href="#__codelineno-53-7"></a>| чт   |     3 | 2465.85 |       821.95 |
+<a id="__codelineno-53-8" name="__codelineno-53-8" href="#__codelineno-53-8"></a>| пт   |     5 | 3284.45 |       656.89 |
+<a id="__codelineno-53-9" name="__codelineno-53-9" href="#__codelineno-53-9"></a>| сб   |     4 | 2436.49 |       609.12 |
+<a id="__codelineno-53-10" name="__codelineno-53-10" href="#__codelineno-53-10"></a>| нд   |     1 | 1291.95 |      1291.95 |
+<a id="__codelineno-53-11" name="__codelineno-53-11" href="#__codelineno-53-11"></a>+------+-------+---------+--------------+
+<a id="__codelineno-53-12" name="__codelineno-53-12" href="#__codelineno-53-12"></a>+------------+-------+--------+-----------+---------+--------------+
+<a id="__codelineno-53-13" name="__codelineno-53-13" href="#__codelineno-53-13"></a>| Прийом їжі | Чеків | Частка |           |  Виторг | Середній чек |
+<a id="__codelineno-53-14" name="__codelineno-53-14" href="#__codelineno-53-14"></a>+------------+-------+--------+-----------+---------+--------------+
+<a id="__codelineno-53-15" name="__codelineno-53-15" href="#__codelineno-53-15"></a>| інше       |     9 |    43% | █████████ | 7393.62 |       821.51 |
+<a id="__codelineno-53-16" name="__codelineno-53-16" href="#__codelineno-53-16"></a>| вечеря     |     8 |    38% | ████████  | 5851.44 |       731.43 |
+<a id="__codelineno-53-17" name="__codelineno-53-17" href="#__codelineno-53-17"></a>| обід       |     4 |    19% | ████      | 3430.20 |       857.55 |
+<a id="__codelineno-53-18" name="__codelineno-53-18" href="#__codelineno-53-18"></a>+------------+-------+--------+-----------+---------+--------------+
+<a id="__codelineno-53-19" name="__codelineno-53-19" href="#__codelineno-53-19"></a>Найкращий день: ср
 </code></pre></div>
 <p>Створи в теці <code>cafe_report/</code> новий модуль <code>week.py</code>. Правила:</p>
 <ul>

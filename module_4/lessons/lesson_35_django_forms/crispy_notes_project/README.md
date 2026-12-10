@@ -10,6 +10,59 @@
 
 ---
 
+## Коротко про проєкт
+
+Урок 35, рефакторинг 2 з 2: [`django_bootstrap_project`](../django_bootstrap_project/) (рефакторинг 1) стає
+менеджером нотаток з dashboard, входом і crispy-формами. Цей самий проєкт ростиме далі: REST API (урок 36),
+безпека (41), архітектура (45), чат (46), Docker (50), CI (51).
+Розбір уроку: [урок 35 у книзі курсу](https://nikoriakviktor.github.io/PY-Course-Victor-Nikoriak-11-11-2026/modules/m4/lesson_35/).
+Запуск — [Крок 0](#крок-0--запуск), що відкрити — [таблиця під ним](#що-дивитись-у-браузері),
+усі файли — [Структура файлів](#структура-файлів).
+
+### Що змінилось порівняно з django_bootstrap_project
+
+| Що | `django_bootstrap_project` | `crispy_notes_project` | Навіщо |
+|---|---|---|---|
+| Рендер форм | Bootstrap-класи у `widgets`, поля в шаблоні вручну | `FormHelper` + `Layout` у `forms.py`, у шаблоні — `{% crispy form %}` | розмітка форми — в одному місці, Python-кодом |
+| Шаблони | `base.html` + сторінки | 3 рівні: `templates/base.html` → `layouts/dashboard.html` (sidebar, topbar) → сторінки; `components/` (пагінація, порожній стан, модальне вікно) | спільне пишемо один раз, сторінка містить лише своє |
+| Sidebar | — | `context_processors.sidebar_context` — записники, теги й лічильники списків у кожному шаблоні | не дублювати той самий запит у кожному view |
+| Користувачі | лише адмін | `/register/`, вхід `/accounts/login/`, `@login_required` на всіх сторінках, кожен бачить лише свої записи | нотатки приватні |
+| Модель | `Note` (`title`, `content`) | `Note` з `user`, `notebook`, `tags`, `priority`, `is_pinned`; `Notebook`, `Tag`, `Reminder`, `TodoList`/`TodoItem`, `ShoppingList`/`ShopItem`, `UserProfile` | дані реального застосунку |
+| Спільний доступ | — | `shared_with` у списків справ і покупок, форма `ShareForm` | показати список іншому користувачу |
+| Шари | ORM у views | `selectors.py` (читання) і `services.py` (зміни), views — тонкі | одне правило доступу для всіх сторінок; на цих шарах у уроці 36 стане API |
+| Адмінка | Unfold | стандартна Django admin | фокус уроку — форми сайту |
+| Залежності | django-bootstrap5, django-unfold | django-crispy-forms, crispy-bootstrap5 | crispy замість ручного Bootstrap |
+
+### Карта коду
+
+| Файл | Роль |
+|---|---|
+| `hello_project/settings.py` | `crispy_forms`, `crispy_bootstrap5`, `TEMPLATES.DIRS = templates/`, context processor `sidebar_context`, `LOGIN_URL` / `LOGIN_REDIRECT_URL` |
+| `hello_project/urls.py` | `admin/`, `accounts/` (вбудований вхід Django), `hello_app` |
+| `hello_app/models.py` | усі моделі застосунку |
+| `hello_app/forms.py` | форми з `FormHelper` + `Layout` (`NoteForm`, `NotebookForm`, `TagForm`, `TodoListForm`, `ShoppingListForm`, `ReminderForm`, `ShareForm` …) |
+| `hello_app/selectors.py` | читання: `get_user_notes`, `get_note_detail`, `get_user_notebooks` … |
+| `hello_app/services.py` | зміни: `create_note`, `update_note`, `toggle_pin_note`, `share_todo_list` … |
+| `hello_app/views.py` | сторінки (усі — з `@login_required`, крім реєстрації) |
+| `hello_app/context_processors.py` | дані sidebar для кожного шаблону |
+| `templates/base.html`, `templates/layouts/dashboard.html`, `templates/components/*` | рівні 1–2 шаблонів і компоненти |
+| `templates/registration/login.html`, `register.html` | вхід і реєстрація |
+| `hello_app/templates/hello_app/*.html` | сторінки (рівень 3) |
+| `hello_app/tests.py` | 6 тестів: вхід, crispy-розмітка, фільтр записників за власником, створення |
+
+### Книга
+
+| Тема | Де читати |
+|---|---|
+| Урок цілком | [урок 35 у книзі курсу](https://nikoriakviktor.github.io/PY-Course-Victor-Nikoriak-11-11-2026/modules/m4/lesson_35/) |
+| Той самий шлях покроково | Django-книга, [крок 4 «Шаблони і форми»](https://nikoriakviktor.github.io/notes_chat_app/tutorials/04_templates_and_forms/): [наслідування шаблонів](https://nikoriakviktor.github.io/notes_chat_app/tutorials/04_templates_and_forms/template_inheritance/), [еволюція форм](https://nikoriakviktor.github.io/notes_chat_app/tutorials/04_templates_and_forms/forms_evolution/), [crispy forms](https://nikoriakviktor.github.io/notes_chat_app/tutorials/04_templates_and_forms/crispy_forms/), [dashboard](https://nikoriakviktor.github.io/notes_chat_app/tutorials/04_templates_and_forms/dashboard_architecture/), [context processor](https://nikoriakviktor.github.io/notes_chat_app/tutorials/04_templates_and_forms/context_processor/) |
+| Форми | [Django forms](https://nikoriakviktor.github.io/notes_chat_app/04_forms_and_validation/django_forms_full/) · [Crispy forms](https://nikoriakviktor.github.io/notes_chat_app/04_forms_and_validation/crispy_forms_full/) |
+| Шаблони | [Просунуті шаблони](https://nikoriakviktor.github.io/notes_chat_app/05_frontend_and_templates/advanced_templates_full/) |
+| Services і selectors | [Services і selectors](https://nikoriakviktor.github.io/notes_chat_app/06_application_architecture/services_selectors_full/) |
+| Вхід і `@login_required` | [Основи автентифікації](https://nikoriakviktor.github.io/notes_chat_app/07_auth_and_security/auth_basics_full/) |
+
+---
+
 ## Зміст
 
 **Архітектурний фундамент** _(читати перед кодом)_
@@ -578,15 +631,16 @@ python manage.py test
 
 ### Що дивитись у браузері
 
-| URL | Що показує |
-|-----|-----------|
-| `http://127.0.0.1:8000/notes/` | Dashboard: список нотаток + sidebar |
-| `http://127.0.0.1:8000/notes/new/` | **Tier 3**: `{% crispy form %}` — Bootstrap форма з Layout |
-| `http://127.0.0.1:8000/notebooks/` | Список записників |
-| `http://127.0.0.1:8000/todo/` | Списки справ (ЗАДАЧІ секція) |
-| `http://127.0.0.1:8000/shopping/` | Списки покупок |
-| `http://127.0.0.1:8000/register/` | Реєстрація нового користувача |
-| `http://127.0.0.1:8000/admin/` | Django Admin |
+| URL | Що показує | Що спробувати |
+|-----|-----------|---------------|
+| `http://127.0.0.1:8000/register/` | Реєстрація нового користувача | Створи двох користувачів — далі перевіриш, що кожен бачить лише своє |
+| `http://127.0.0.1:8000/accounts/login/` | Вхід | Відкрий `/notes/` без входу — потрапиш сюди з `?next=/notes/` |
+| `http://127.0.0.1:8000/notes/` | Dashboard: список нотаток + sidebar | Познач у формі «Закріплена» — нотатка стане першою; пошук у topbar (`?q=`), клік на записник чи тег у sidebar — фільтр |
+| `http://127.0.0.1:8000/notes/new/` | **Tier 3**: `{% crispy form %}` — Bootstrap форма з Layout | Надішли порожню форму — помилки під полями; у списку записників — лише твої |
+| `http://127.0.0.1:8000/notebooks/` | Список записників | Створи записник і вибери його у формі нотатки |
+| `http://127.0.0.1:8000/todo/` | Списки справ (ЗАДАЧІ секція) | Поділись списком з другим користувачем (кнопка «Поділитись») і увійди ним |
+| `http://127.0.0.1:8000/shopping/` | Списки покупок | Додай товари, відміть куплені |
+| `http://127.0.0.1:8000/admin/` | Django Admin | Подивись, що в кожної нотатки є власник (`user`) |
 
 > **Tier 1 і Tier 2 як код для порівняння** (не як живі URL):
 > - Tier 1 (`form.as_p`): [Крок 5](#крок-5--tier-1-raw) цього README

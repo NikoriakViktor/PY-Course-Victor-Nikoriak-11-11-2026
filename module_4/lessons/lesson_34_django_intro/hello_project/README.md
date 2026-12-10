@@ -22,8 +22,9 @@
 
 - [Велика картина: навіщо ми це будуємо](#велика-картина-навіщо-ми-це-будуємо) (що будуємо, які проблеми розв'яжемо, як)
 - [Швидкий старт: запустити готовий проєкт](#швидкий-старт-запустити-готовий-проєкт)
-- [Що ти отримаєш в результаті](#що-ти-отримаєш-в-результаті)
-- [Кінцева структура проєкту](#кінцева-структура-проєкту)
+- [Що відкрити після запуску](#що-відкрити-після-запуску)
+- [Кінцева структура проєкту](#кінцева-структура-проєкту) (карта коду: файл → роль)
+- [Книга: де почитати глибше](#книга-де-почитати-глибше)
 - [Частина 1. Покроково з нуля: Hello, Django!](#частина-1-покроково-з-нуля-hello-django) (кроки 1–14)
 - [Адмін-панель Django — повне пояснення](#адмін-панель-django--повне-пояснення)
 - [Частина 2. Перша модель Note](#частина-2-перша-модель-note) (кроки Б1–Б5, ORM у shell)
@@ -166,14 +167,20 @@ python manage.py test
 
 ---
 
-## Що ти отримаєш в результаті
+## Що відкрити після запуску
 
-```
-http://127.0.0.1:8000/        →  Hello, Django!
-http://127.0.0.1:8000/about/  →  Це моя перша сторінка на Django!
-http://127.0.0.1:8000/notes/  →  Список нотаток з бази даних (шаблон)
-http://127.0.0.1:8000/admin/  →  Адмін-панель (логін superuser)
-```
+Це перший Django-проєкт курсу: до нього в модулі були лише HTTP-клієнти й FastAPI-сервер уроку 33.
+Тут уперше з'являються **проєкт Django**, **застосунок** `hello_app`, **модель** `Note` у SQLite і **адмін-панель**.
+
+| Адреса | Що там | Що спробувати |
+|---|---|---|
+| http://127.0.0.1:8000/ | «Hello, Django!» — view `index` | Зміни текст у `hello_app/views.py`, онови сторінку: сервер перезапуститься сам |
+| http://127.0.0.1:8000/about/ | «Це моя перша сторінка на Django!» — view `about` | Відкрий http://127.0.0.1:8000/abou/ — подивись сторінку 404 з переліком маршрутів (так видно, лише коли `DEBUG = True`) |
+| http://127.0.0.1:8000/notes/ | список нотаток із бази через шаблон `note_list.html` | Додай нотатку в адмінці й онови сторінку; познач її `is_pinned` — вона стане першою |
+| http://127.0.0.1:8000/admin/ | адмін-панель (логін — superuser з `createsuperuser`) | Notes → Add: створи 3 нотатки; спробуй пошук і фільтр `is_pinned` праворуч |
+| http://127.0.0.1:8000/admin/auth/user/ | користувачі | Знайди свого superuser і подивись, що пароль зберігається як хеш |
+
+API і Swagger у цьому проєкті немає: сторінки віддають HTML. JSON API до тих самих нотаток з'явиться в уроці 36.
 
 ---
 
@@ -205,6 +212,22 @@ hello_project/                ← ти зараз тут (корінь проє�
         └── hello_app/
             └── note_list.html
 ```
+
+---
+
+## Книга: де почитати глибше
+
+| Тема | Django-книга |
+|---|---|
+| Проєкт і застосунок, `manage.py`, `settings.py` | [Структура проєкту](https://nikoriakviktor.github.io/notes_chat_app/02_django_core/project_structure_full/) |
+| URL → view | [Маршрутизація URL](https://nikoriakviktor.github.io/notes_chat_app/02_django_core/url_routing_full/) · [Views](https://nikoriakviktor.github.io/notes_chat_app/02_django_core/views_full/) · [Шлях запиту](https://nikoriakviktor.github.io/notes_chat_app/02_django_core/request_lifecycle/) |
+| Модель, міграції, ORM | [Моделі](https://nikoriakviktor.github.io/notes_chat_app/03_database_and_orm/django_models/) · [Міграції](https://nikoriakviktor.github.io/notes_chat_app/03_database_and_orm/django_migrations_full/) · [ORM](https://nikoriakviktor.github.io/notes_chat_app/03_database_and_orm/django_orm_full/) |
+| Шаблони | [Django templates](https://nikoriakviktor.github.io/notes_chat_app/05_frontend_and_templates/django_templates_full/) |
+| Адмін-панель | [Django admin](https://nikoriakviktor.github.io/notes_chat_app/05_frontend_and_templates/django_admin_full/) |
+| N+1 і `select_related` | [Оптимізація запитів](https://nikoriakviktor.github.io/notes_chat_app/03_database_and_orm/query_optimization/) |
+| Той самий шлях покроково | [Крок 1 «Hello Django»](https://nikoriakviktor.github.io/notes_chat_app/tutorials/01_hello_django/) · [Крок 2 «Перша модель»](https://nikoriakviktor.github.io/notes_chat_app/tutorials/02_first_model/) |
+
+Урок у книзі курсу: [урок 34 «Django intro: MVT, ORM, admin»](https://nikoriakviktor.github.io/PY-Course-Victor-Nikoriak-11-11-2026/modules/m4/lesson_34/).
 
 ---
 

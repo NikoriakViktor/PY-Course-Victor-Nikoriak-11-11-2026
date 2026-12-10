@@ -8,6 +8,8 @@ from rules.rules import MONTHS
 
 
 def main(args):
+    import calendar
+
     if len(args) != 3:
         print("Використання: python main.py РІК МІСЯЦЬ, наприклад: python main.py 2024 7")
         return
@@ -21,3 +23,4 @@ def main(args):
 
 if __name__ == "__main__":
     main(sys.argv)
+

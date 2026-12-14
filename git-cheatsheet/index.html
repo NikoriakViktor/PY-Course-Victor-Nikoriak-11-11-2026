@@ -1514,8 +1514,8 @@ B --&gt; C[Local Repository&lt;br&gt;your computer]</code></pre>
 <td>переключає між гілками</td>
 </tr>
 <tr>
-<td><code>git checkout -b</code></td>
-<td>створює нову гілку</td>
+<td><code>git switch -c</code></td>
+<td>створює нову гілку і переходить на неї (старий запис — <code>git checkout -b</code>)</td>
 </tr>
 <tr>
 <td><code>git add</code></td>
@@ -1577,11 +1577,12 @@ B --&gt; C[Local Repository&lt;br&gt;your computer]</code></pre>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>git switch main
 </code></pre></div>
 <hr />
-<h1 id="4-git-checkout-b">4️⃣ git checkout -b<a class="headerlink" href="#4-git-checkout-b" title="Permanent link">&para;</a></h1>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>branch_name
+<h1 id="4-git-switch-c-git-checkout-b">4️⃣ git switch -c (або git checkout -b)<a class="headerlink" href="#4-git-switch-c-git-checkout-b" title="Permanent link">&para;</a></h1>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>branch_name<span class="w">       </span><span class="c1"># новий запис (Git 2.23+)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>branch_name<span class="w">     </span><span class="c1"># старий запис — те саме</span>
 </code></pre></div>
-<p>Створює нову гілку <strong>і одразу переходить у неї</strong>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git checkout -b homework-05
+<p>Створює нову гілку <strong>і одразу переходить у неї</strong>. Обидві команди дають однаковий результат; у курсі пишемо <code>switch -c</code>, а <code>checkout -b</code> треба вміти прочитати в чужих інструкціях. Чому дві команди і чим небезпечний <code>checkout -- файл</code> — <a href="../modules/m1/lesson_16/#два-способи-створити-гілку-git-switch-c-і-git-checkout-b">урок 16, «Два способи створити гілку»</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git switch -c homework-05
 </code></pre></div>
 <pre class="mermaid"><code>gitGraph
    commit id: "lesson"
@@ -1638,7 +1639,7 @@ B[Local Repository]</code></pre>
 <pre class="mermaid"><code>flowchart LR
 
 A[Update main&lt;br&gt;git pull upstream main]
---&gt; B[Create branch&lt;br&gt;git checkout -b homework]
+--&gt; B[Create branch&lt;br&gt;git switch -c homework]
 
 B --&gt; C[Write code]
 

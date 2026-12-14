@@ -1199,6 +1199,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Гілка — рухомий вказівник">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-switch-c-git-checkout-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два способи створити гілку: git switch -c і git checkout -b
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3444,6 +3461,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Гілка — рухомий вказівник">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-switch-c-git-checkout-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Два способи створити гілку: git switch -c і git checkout -b
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3930,41 +3964,108 @@
     class C0,C1,C4 step
     class MAIN,B1,B4 decision</code></pre>
 <p>Прямокутники — коміти, овали — гілки-вказівники. <code>main</code> досі на шаблоні: Оксана й Тарас нічого в ньому не змінили.</p>
+<h3 id="git-switch-c-git-checkout-b">Два способи створити гілку: <code>git switch -c</code> і <code>git checkout -b</code><a class="headerlink" href="#git-switch-c-git-checkout-b" title="Permanent link">&para;</a></h3>
+<p>У старих підручниках, на Stack Overflow і в чужих проєктах ту саму дію Оксани часто пишуть інакше:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>task-1-rules<span class="w">    </span><span class="c1"># старий спосіб: -b — від branch</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>task-1-rules<span class="w">      </span><span class="c1"># новий спосіб: -c — від create (Git 2.23, 2019 рік)</span>
+</code></pre></div>
+<p>Результат <strong>однаковий</strong>: Git створює гілку <code>task-1-rules</code> на тому коміті, де зараз <code>HEAD</code>, і одразу переходить на неї. Файли не копіюються.</p>
+<p><strong>Навіщо тоді дві команди?</strong> <code>git checkout</code> — стара універсальна команда, яка робить дві <em>різні</em> речі: перемикає гілки і відновлює файли. Залежно від аргументу та сама команда то безпечно переходить на гілку, то мовчки затирає твої незбережені зміни. Тому в Git 2.23 її розділили на дві вужчі:</p>
+<ul>
+<li><code>git switch</code> — лише робота з гілками: перейти, створити;</li>
+<li><code>git restore</code> — лише файли: скасувати зміни.</li>
+</ul>
+<p><code>checkout</code> не видалили і не оголосили застарілою, вона працює й далі. Просто з <code>switch</code> і <code>restore</code> одразу видно, що саме ти збираєшся зробити, і помилитися важче.</p>
+<table>
+<thead>
+<tr>
+<th>Що зробити</th>
+<th>Старий спосіб (<code>checkout</code>)</th>
+<th>Новий спосіб</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Перейти на гілку</td>
+<td><code>git checkout main</code></td>
+<td><code>git switch main</code></td>
+</tr>
+<tr>
+<td>Створити гілку й перейти на неї</td>
+<td><code>git checkout -b task-1-rules</code></td>
+<td><code>git switch -c task-1-rules</code></td>
+</tr>
+<tr>
+<td>Повернутися на попередню гілку</td>
+<td><code>git checkout -</code></td>
+<td><code>git switch -</code></td>
+</tr>
+<tr>
+<td>Скасувати незакомічені зміни у файлі</td>
+<td><code>git checkout -- rules.py</code></td>
+<td><code>git restore rules.py</code></td>
+</tr>
+<tr>
+<td>Скасувати зміни в усіх файлах</td>
+<td><code>git checkout -- .</code></td>
+<td><code>git restore .</code></td>
+</tr>
+<tr>
+<td>Переглянути старий коміт</td>
+<td><code>git checkout a1b2c3d</code></td>
+<td><code>git switch --detach a1b2c3d</code></td>
+</tr>
+</tbody>
+</table>
+<p>Без <code>-c</code> команда лише <strong>перемикає</strong> на гілку, яка вже існує. Якщо гілки немає, Git відмовить:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git<span class="w"> </span>switch<span class="w"> </span>task-9-typo
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>fatal: invalid reference: task-9-typo
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title"><code>git restore файл</code> і <code>git checkout -- файл</code> знищують зміни</p>
+<p>Обидві команди повертають файл до останнього збереженого стану (staging або коміт). Незакомічені правки зникають назавжди: Git їх ніколи не бачив, тож відновити їх нічим. Перед <code>restore</code> подивись <code>git status</code> і <code>git diff</code>.</p>
+</div>
+<details class="note">
+<summary>Detached HEAD: перегляд старого коміту</summary>
+<p><code>git switch --detach a1b2c3d</code> (старий запис — <code>git checkout a1b2c3d</code>) переводить у стан <strong>detached HEAD</strong>: <code>HEAD</code> вказує прямо на коміт, а не на гілку. Подивитися, як проєкт виглядав тоді, можна, але нові коміти тут не належать жодній гілці і легко загубляться. Повернутися — <code>git switch -</code>; почати роботу з цього місця — <code>git switch -c нова-гілка</code>.</p>
+</details>
+<p><strong>У курсі пишемо <code>switch</code> і <code>restore</code>.</strong> А <code>checkout</code> треба вміти <strong>прочитати</strong>: у документації й старих проєктах ти зустрічатимеш його постійно. Побачив <code>git checkout -b x</code> — це <code>git switch -c x</code>; побачив <code>git checkout -- файл</code> — це <code>git restore файл</code>.</p>
 <h2 id="_6">Контракт: як працювати, не чекаючи інших<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>Тарасова <code>revenue_by_day</code> викликає Оксанину <code>day_name</code>. Якщо Тарас чекатиме, поки Оксана закінчить, команда працюватиме по черзі, а не разом. Щоб працювати паралельно, в кожної функції є <strong>контракт</strong> — докстрінг, який точно описує вхід, вихід і межові випадки. Ось заглушка, яку Тарас отримав у шаблоні:</p>
-<div class="highlight"><span class="filename">stats.py — заглушка з шаблону</span><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">day_name</span><span class="p">,</span> <span class="n">meal_type</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">revenue_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">):</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="sd">"""Виторг за днями тижня: {"пт": 860.0, ...}. Лише дні, у які були чеки."""</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"задача 4: напиши revenue_by_day()"</span><span class="p">)</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">best_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">):</span>
-<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="sd">"""День з найбільшим виторгом; для порожнього словника — None."""</span>
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"задача 4: напиши best_day()"</span><span class="p">)</span>
+<div class="highlight"><span class="filename">stats.py — заглушка з шаблону</span><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">day_name</span><span class="p">,</span> <span class="n">meal_type</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">revenue_by_day</span><span class="p">(</span><span class="n">orders</span><span class="p">):</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="sd">"""Виторг за днями тижня: {"пт": 860.0, ...}. Лише дні, у які були чеки."""</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"задача 4: напиши revenue_by_day()"</span><span class="p">)</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">best_day</span><span class="p">(</span><span class="n">revenue</span><span class="p">):</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">    </span><span class="sd">"""День з найбільшим виторгом; для порожнього словника — None."""</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"задача 4: напиши best_day()"</span><span class="p">)</span>
 </code></pre></div>
 <p>Тарас знає, <strong>що</strong> повертає <code>day_name</code> (з її контракту), і пише свою функцію, спираючись лише на це. А тести задачі 4 підставляють замість Оксаниної функції <strong>заглушку</strong> — крихітну функцію, яка знає відповіді лише для тестових дат:</p>
-<div class="highlight"><span class="filename">tests/test_task4.py — фрагмент</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">fake_day_name</span><span class="p">(</span><span class="n">timestamp</span><span class="p">):</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="sd">"""Заглушка задачі 1: знає лише 19 і 20 липня."""</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="k">return</span> <span class="p">{</span><span class="mi">19</span><span class="p">:</span> <span class="s2">"пт"</span><span class="p">,</span> <span class="mi">20</span><span class="p">:</span> <span class="s2">"сб"</span><span class="p">}[</span><span class="n">timestamp</span><span class="o">.</span><span class="n">day</span><span class="p">]</span>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_revenue_by_day</span><span class="p">():</span>
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="k">with</span> <span class="n">replaced</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">day_name</span><span class="o">=</span><span class="n">fake_day_name</span><span class="p">):</span>
-<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>        <span class="k">assert</span> <span class="n">revenue_by_day</span><span class="p">(</span><span class="n">ORDERS</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"пт"</span><span class="p">:</span> <span class="mf">860.0</span><span class="p">,</span> <span class="s2">"сб"</span><span class="p">:</span> <span class="mf">980.0</span><span class="p">},</span> <span class="n">revenue_by_day</span><span class="p">(</span><span class="n">ORDERS</span><span class="p">)</span>
-<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        <span class="k">assert</span> <span class="n">revenue_by_day</span><span class="p">([])</span> <span class="o">==</span> <span class="p">{}</span>
+<div class="highlight"><span class="filename">tests/test_task4.py — фрагмент</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">fake_day_name</span><span class="p">(</span><span class="n">timestamp</span><span class="p">):</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="sd">"""Заглушка задачі 1: знає лише 19 і 20 липня."""</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="k">return</span> <span class="p">{</span><span class="mi">19</span><span class="p">:</span> <span class="s2">"пт"</span><span class="p">,</span> <span class="mi">20</span><span class="p">:</span> <span class="s2">"сб"</span><span class="p">}[</span><span class="n">timestamp</span><span class="o">.</span><span class="n">day</span><span class="p">]</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_revenue_by_day</span><span class="p">():</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="k">with</span> <span class="n">replaced</span><span class="p">(</span><span class="n">stats</span><span class="p">,</span> <span class="n">day_name</span><span class="o">=</span><span class="n">fake_day_name</span><span class="p">):</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>        <span class="k">assert</span> <span class="n">revenue_by_day</span><span class="p">(</span><span class="n">ORDERS</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"пт"</span><span class="p">:</span> <span class="mf">860.0</span><span class="p">,</span> <span class="s2">"сб"</span><span class="p">:</span> <span class="mf">980.0</span><span class="p">},</span> <span class="n">revenue_by_day</span><span class="p">(</span><span class="n">ORDERS</span><span class="p">)</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>        <span class="k">assert</span> <span class="n">revenue_by_day</span><span class="p">([])</span> <span class="o">==</span> <span class="p">{}</span>
 </code></pre></div>
 <p><code>replaced</code> — допоміжний менеджер контексту з <code>tests/helpers.py</code>: на час блоку <code>with</code> модуль <code>stats</code> бачить заглушку замість справжньої <code>day_name</code>, а потім усе повертається. Тому <code>python check.py 4</code> проходить, навіть коли <code>rules.py</code> ще заглушка. Так само влаштовані тести задач 3 і 5.</p>
 <p>Стан усієї команди показує <code>check.py</code> без аргументів:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>python<span class="w"> </span>check.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>python<span class="w"> </span>check.py
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>✅ 1. rules.py — день тижня і прийом їжі: 2/2
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>⏳ 2. parsing.py — розбір рядка каси: 0/3
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>⏳ 3. loading.py — читання файлу і всіх рядків: 0/3
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>✅ 4. stats.py — підрахунки за днями і прийомами їжі: 3/3
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>⏳ 5. report.py — словник звіту: 0/2
-<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>⏳ 6. output.py — JSON і текст звіту: 0/3
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>✅ 1. rules.py — день тижня і прийом їжі: 2/2
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>⏳ 2. parsing.py — розбір рядка каси: 0/3
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>⏳ 3. loading.py — читання файлу і всіх рядків: 0/3
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>✅ 4. stats.py — підрахунки за днями і прийомами їжі: 3/3
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>⏳ 5. report.py — словник звіту: 0/2
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>⏳ 6. output.py — JSON і текст звіту: 0/3
 </code></pre></div>
 <p><code>⏳</code> — задачу ще не почато (заглушка піднімає <code>NotImplementedError</code>), <code>✅</code> — усі тести задачі пройдено, <code>❌</code> — задачу написано, але тести падають.</p>
 <div class="admonition tip">
@@ -3995,39 +4096,39 @@
     class H success</code></pre>
 <p><code>git push -u origin task-1-rules</code> відправляє гілку на GitHub. <code>-u</code> запам'ятовує зв'язок, далі досить <code>git push</code>. На GitHub з'являється кнопка <strong>Compare &amp; pull request</strong>, як у домашніх. Різниця одна: PR іде в <code>main</code> <strong>командного</strong> репозиторію, а не в репозиторій викладача. Хтось із команди переглядає код і натискає <strong>Merge pull request</strong>.</p>
 <p>Натискання Merge робить на GitHub те саме, що локальна команда:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>task-1-rules<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Merge pull request #1 from task-1-rules"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>task-1-rules<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Merge pull request #1 from task-1-rules"</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Merge made by the 'ort' strategy.
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a> TEAM.md  | 1 +
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a> rules.py | 8 ++++++--
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a> 2 files changed, 7 insertions(+), 2 deletions(-)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Merge made by the 'ort' strategy.
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a> TEAM.md  | 1 +
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a> rules.py | 8 ++++++--
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a> 2 files changed, 7 insertions(+), 2 deletions(-)
 </code></pre></div>
 <p>Git створив <strong>коміт злиття</strong> з двома батьками: попереднім <code>main</code> і останнім комітом гілки. Якби в <code>main</code> за цей час нічого не змінилося, Git міг би просто пересунути вказівник <code>main</code> вперед (<strong>fast-forward</strong>). Кнопка GitHub за замовчуванням завжди створює коміт злиття, щоб в історії було видно кожен PR.</p>
 <p><code>git pull</code> — це <code>git fetch</code> (забрати нові коміти з GitHub) плюс <code>git merge</code> (злити їх у поточну гілку). Тому після кожного злиття всі в команді роблять <code>git switch main</code> і <code>git pull</code>.</p>
 <h2 id="_7">Конфлікт злиття<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <p>Задача 1 уже в <code>main</code>. Тарас хоче, щоб його PR злився чисто, тож спершу підтягує <code>main</code> у свою гілку:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>git<span class="w"> </span>switch<span class="w"> </span>task-4-stats
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>git<span class="w"> </span>merge<span class="w"> </span>main
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>git<span class="w"> </span>switch<span class="w"> </span>task-4-stats
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>git<span class="w"> </span>merge<span class="w"> </span>main
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>Auto-merging TEAM.md
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>CONFLICT (content): Merge conflict in TEAM.md
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>Automatic merge failed; fix conflicts and then commit the result.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Auto-merging TEAM.md
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>CONFLICT (content): Merge conflict in TEAM.md
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>Automatic merge failed; fix conflicts and then commit the result.
 </code></pre></div>
 <p>Оксана й Тарас обоє дописали рядок <strong>в одне й те саме місце</strong> <code>TEAM.md</code> — у кінець таблиці. Git не знає, чий рядок має бути першим, і питає людину. <code>rules.py</code> і <code>stats.py</code> злилися самі: кожен змінював <strong>свій</strong> файл.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cat<span class="w"> </span>TEAM.md
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>cat<span class="w"> </span>TEAM.md
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>UU TEAM.md
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>M  rules.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>UU TEAM.md
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>M  rules.py
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>| Задача | Файл | Хто |
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>|---|---|---|
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>| 4 | stats.py | Тарас |
-<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>=======
-<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>| 1 | rules.py | Оксана |
-<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>&gt;&gt;&gt;&gt;&gt;&gt;&gt; main
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>| Задача | Файл | Хто |
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>|---|---|---|
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>| 4 | stats.py | Тарас |
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>=======
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>| 1 | rules.py | Оксана |
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>&gt;&gt;&gt;&gt;&gt;&gt;&gt; main
 </code></pre></div>
 <p><code>UU</code> — файл з конфліктом. Між маркерами — дві версії:</p>
 <ul>
@@ -4041,33 +4142,33 @@
 <li><code>git add TEAM.md</code> — позначити конфлікт розв'язаним.</li>
 <li><code>git commit</code> — завершити злиття.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>| Задача | Файл | Хто |
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>|---|---|---|
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>| 1 | rules.py | Оксана |
-<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>| 4 | stats.py | Тарас |
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>| Задача | Файл | Хто |
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>|---|---|---|
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>| 1 | rules.py | Оксана |
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>| 4 | stats.py | Тарас |
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>git<span class="w"> </span>add<span class="w"> </span>TEAM.md
-<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>git<span class="w"> </span>commit<span class="w"> </span>--no-edit
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>git<span class="w"> </span>add<span class="w"> </span>TEAM.md
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>git<span class="w"> </span>commit<span class="w"> </span>--no-edit
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>[task-4-stats b6d8e2c] Merge branch 'main' into task-4-stats
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>[task-4-stats b6d8e2c] Merge branch 'main' into task-4-stats
 </code></pre></div>
 <p>Тепер PR Тараса зливається в <code>main</code> без конфлікту. Якщо розв'язувати конфлікт зараз не хочеться, <code>git merge --abort</code> повертає все, як було до <code>git merge</code>.</p>
 <p>Історія після двох PR:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>*   b209e80 Merge pull request #2 from task-4-stats
-<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>|\
-<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>| *   b6d8e2c Merge branch 'main' into task-4-stats
-<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>| |\
-<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>| |/
-<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>|/|
-<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>* |   a3740d5 Merge pull request #1 from task-1-rules
-<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>|\ \
-<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>| * | 0dcd132 Задача 1: meal_type і day_name
-<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>|/ /
-<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>| * 36d1cdd Задача 4: виторг за днями, найкращий день, прийоми їжі
-<a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a>|/
-<a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a>* f423465 Шаблон проєкту: контракти, тести, заглушки
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>*   b209e80 Merge pull request #2 from task-4-stats
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>|\
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>| *   b6d8e2c Merge branch 'main' into task-4-stats
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>| |\
+<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>| |/
+<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>|/|
+<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>* |   a3740d5 Merge pull request #1 from task-1-rules
+<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>|\ \
+<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>| * | 0dcd132 Задача 1: meal_type і day_name
+<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a>|/ /
+<a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a>| * 36d1cdd Задача 4: виторг за днями, найкращий день, прийоми їжі
+<a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a>|/
+<a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a>* f423465 Шаблон проєкту: контракти, тести, заглушки
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Чому код не конфліктує</p>
@@ -4076,17 +4177,17 @@
 <h2 id="_8">Злиття без конфлікту, але проєкт зламано<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>Відсутність конфлікту ще не означає, що проєкт працює. Git порівнює рядки тексту, а не сенс коду.</p>
 <p>Уяви: автор задачі 6 не прочитав контракт задачі 5 і в <code>format_report</code> написав <code>report['count']</code> замість <code>report['orders']</code>. Свої тести він не запустив, і PR злили. Git не бачить жодної проблеми: це інший файл. Але <code>check.py</code> бачить:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>python<span class="w"> </span>check.py<span class="w"> </span>all
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>python<span class="w"> </span>check.py<span class="w"> </span>all
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>...
-<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>Задача 6: output.py — JSON і текст звіту
-<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>  test_save_json: OK
-<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>  test_format_report: ПОМИЛКА KeyError: 'count' (output.py, рядок 25)
-<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>  test_format_empty_report: ПОМИЛКА KeyError: 'count' (output.py, рядок 25)
-<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>Інтеграційний тест: увесь проєкт разом
-<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a>  test_full_report: ПОМИЛКА KeyError: 'count' (output.py, рядок 25)
-<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a>  test_missing_file: OK
-<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>❌ Проєкт ще не працює — дивись рядки вище
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>...
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>Задача 6: output.py — JSON і текст звіту
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>  test_save_json: OK
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>  test_format_report: ПОМИЛКА KeyError: 'count' (output.py, рядок 25)
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>  test_format_empty_report: ПОМИЛКА KeyError: 'count' (output.py, рядок 25)
+<a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>Інтеграційний тест: увесь проєкт разом
+<a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>  test_full_report: ПОМИЛКА KeyError: 'count' (output.py, рядок 25)
+<a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a>  test_missing_file: OK
+<a id="__codelineno-35-9" name="__codelineno-35-9" href="#__codelineno-35-9"></a>❌ Проєкт ще не працює — дивись рядки вище
 </code></pre></div>
 <p>Тести задачі 6 побудовані на тому самому словнику, що описаний у контракті задачі 5. Тому помилку знайшли б ще до PR, якби автор виконав <code>python check.py 6</code>. Звідси два правила команди:</p>
 <ul>
@@ -4097,37 +4198,37 @@
 <h3 id="_9">Розібраний приклад: двоє в одному репозиторії<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>Увесь шлях з цього розділу — від <code>git init</code> до двох злитих PR — можна пройти самому в ноутбуці заняття: він створює тимчасовий репозиторій, і ти по черзі граєш Оксану й Тараса. Git у Colab уже встановлено.</p>
 <p>Коротко послідовність:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1"># Ірина (лідерка): шаблон проєкту</span>
-<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main
-<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>git<span class="w"> </span>add<span class="w"> </span>.
-<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Шаблон проєкту: контракти, тести, заглушки"</span>
-<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
-<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="c1"># Оксана: задача 1</span>
-<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>task-1-rules
-<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>python<span class="w"> </span>check.py<span class="w"> </span><span class="m">1</span>
-<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>git<span class="w"> </span>add<span class="w"> </span>rules.py<span class="w"> </span>TEAM.md
-<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Задача 1: meal_type і day_name"</span>
-<a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a>
-<a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a><span class="c1"># Тарас: задача 4, від main</span>
-<a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-<a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>task-4-stats
-<a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a>python<span class="w"> </span>check.py<span class="w"> </span><span class="m">4</span>
-<a id="__codelineno-33-16" name="__codelineno-33-16" href="#__codelineno-33-16"></a>git<span class="w"> </span>add<span class="w"> </span>stats.py<span class="w"> </span>TEAM.md
-<a id="__codelineno-33-17" name="__codelineno-33-17" href="#__codelineno-33-17"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Задача 4: виторг за днями, найкращий день, прийоми їжі"</span>
-<a id="__codelineno-33-18" name="__codelineno-33-18" href="#__codelineno-33-18"></a>
-<a id="__codelineno-33-19" name="__codelineno-33-19" href="#__codelineno-33-19"></a><span class="c1"># PR #1 злито</span>
-<a id="__codelineno-33-20" name="__codelineno-33-20" href="#__codelineno-33-20"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-<a id="__codelineno-33-21" name="__codelineno-33-21" href="#__codelineno-33-21"></a>git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>task-1-rules
-<a id="__codelineno-33-22" name="__codelineno-33-22" href="#__codelineno-33-22"></a>
-<a id="__codelineno-33-23" name="__codelineno-33-23" href="#__codelineno-33-23"></a><span class="c1"># Тарас підтягує main, розв'язує конфлікт у TEAM.md</span>
-<a id="__codelineno-33-24" name="__codelineno-33-24" href="#__codelineno-33-24"></a>git<span class="w"> </span>switch<span class="w"> </span>task-4-stats
-<a id="__codelineno-33-25" name="__codelineno-33-25" href="#__codelineno-33-25"></a>git<span class="w"> </span>merge<span class="w"> </span>main
-<a id="__codelineno-33-26" name="__codelineno-33-26" href="#__codelineno-33-26"></a>git<span class="w"> </span>add<span class="w"> </span>TEAM.md
-<a id="__codelineno-33-27" name="__codelineno-33-27" href="#__codelineno-33-27"></a>git<span class="w"> </span>commit<span class="w"> </span>--no-edit
-<a id="__codelineno-33-28" name="__codelineno-33-28" href="#__codelineno-33-28"></a>
-<a id="__codelineno-33-29" name="__codelineno-33-29" href="#__codelineno-33-29"></a><span class="c1"># PR #2 злито</span>
-<a id="__codelineno-33-30" name="__codelineno-33-30" href="#__codelineno-33-30"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-<a id="__codelineno-33-31" name="__codelineno-33-31" href="#__codelineno-33-31"></a>git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>task-4-stats
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="c1"># Ірина (лідерка): шаблон проєкту</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>git<span class="w"> </span>add<span class="w"> </span>.
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Шаблон проєкту: контракти, тести, заглушки"</span>
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="c1"># Оксана: задача 1</span>
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>task-1-rules
+<a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a>python<span class="w"> </span>check.py<span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a>git<span class="w"> </span>add<span class="w"> </span>rules.py<span class="w"> </span>TEAM.md
+<a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Задача 1: meal_type і day_name"</span>
+<a id="__codelineno-36-11" name="__codelineno-36-11" href="#__codelineno-36-11"></a>
+<a id="__codelineno-36-12" name="__codelineno-36-12" href="#__codelineno-36-12"></a><span class="c1"># Тарас: задача 4, від main</span>
+<a id="__codelineno-36-13" name="__codelineno-36-13" href="#__codelineno-36-13"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>task-4-stats
+<a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a>python<span class="w"> </span>check.py<span class="w"> </span><span class="m">4</span>
+<a id="__codelineno-36-16" name="__codelineno-36-16" href="#__codelineno-36-16"></a>git<span class="w"> </span>add<span class="w"> </span>stats.py<span class="w"> </span>TEAM.md
+<a id="__codelineno-36-17" name="__codelineno-36-17" href="#__codelineno-36-17"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Задача 4: виторг за днями, найкращий день, прийоми їжі"</span>
+<a id="__codelineno-36-18" name="__codelineno-36-18" href="#__codelineno-36-18"></a>
+<a id="__codelineno-36-19" name="__codelineno-36-19" href="#__codelineno-36-19"></a><span class="c1"># PR #1 злито</span>
+<a id="__codelineno-36-20" name="__codelineno-36-20" href="#__codelineno-36-20"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-36-21" name="__codelineno-36-21" href="#__codelineno-36-21"></a>git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>task-1-rules
+<a id="__codelineno-36-22" name="__codelineno-36-22" href="#__codelineno-36-22"></a>
+<a id="__codelineno-36-23" name="__codelineno-36-23" href="#__codelineno-36-23"></a><span class="c1"># Тарас підтягує main, розв'язує конфлікт у TEAM.md</span>
+<a id="__codelineno-36-24" name="__codelineno-36-24" href="#__codelineno-36-24"></a>git<span class="w"> </span>switch<span class="w"> </span>task-4-stats
+<a id="__codelineno-36-25" name="__codelineno-36-25" href="#__codelineno-36-25"></a>git<span class="w"> </span>merge<span class="w"> </span>main
+<a id="__codelineno-36-26" name="__codelineno-36-26" href="#__codelineno-36-26"></a>git<span class="w"> </span>add<span class="w"> </span>TEAM.md
+<a id="__codelineno-36-27" name="__codelineno-36-27" href="#__codelineno-36-27"></a>git<span class="w"> </span>commit<span class="w"> </span>--no-edit
+<a id="__codelineno-36-28" name="__codelineno-36-28" href="#__codelineno-36-28"></a>
+<a id="__codelineno-36-29" name="__codelineno-36-29" href="#__codelineno-36-29"></a><span class="c1"># PR #2 злито</span>
+<a id="__codelineno-36-30" name="__codelineno-36-30" href="#__codelineno-36-30"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-36-31" name="__codelineno-36-31" href="#__codelineno-36-31"></a>git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>task-4-stats
 </code></pre></div>
 <h3 id="_10">Зміни приклад: файл, який не мав потрапити в коміт<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p>Хтось із команди запустив <code>main.py</code>, а потім зробив <code>git add .</code>, коли <code>.gitignore</code> ще не мав рядка <code>report.json</code>. Тепер <code>report.json</code> у репозиторії, і кожен запуск програми «змінює» відстежуваний файл.</p>
@@ -4165,7 +4266,7 @@
 <li>Конфлікт у <code>TEAM.md</code> розв'язує автор PR: <code>git merge main</code> у своїй гілці, чотири кроки, <code>git push</code>.</li>
 <li><strong>Готово</strong>, коли в <code>main</code> після <code>git pull</code>:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>✅ Проєкт працює!
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>✅ Проєкт працює!
 </code></pre></div>
 <p>— останній рядок <code>python check.py all</code>, а <code>python main.py kasa_2024_07.txt</code> друкує звіт, як на початку уроку.</p>
 <p><strong>Що надіслати викладачеві:</strong> посилання на свої PR у <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/pulls">репозиторії курсу</a>. Там має бути видно шість PR вашої команди, кожен від своєї людини, з рев'ю.</p>
@@ -4232,6 +4333,7 @@
 <li>Git злив усі PR без конфліктів. Чи означає це, що проєкт працює?</li>
 <li>Як Тарас перевіряє задачу 4, якщо задача 1 ще не готова?</li>
 <li>Чому <code>report.json</code> у <code>.gitignore</code>, а <code>kasa_2024_07.txt</code> — ні?</li>
+<li>Колега в інструкції пише <code>git checkout -b task-2-parsing</code>. Що напишеш ти і чи буде різниця в результаті? Навіщо <code>checkout</code> розділили на <code>switch</code> і <code>restore</code>?</li>
 </ol>
 <details class="success">
 <summary>Відповіді</summary>
@@ -4243,6 +4345,7 @@
 <li>Ні. Git порівнює текст, а не сенс. Перевіряє <code>python check.py all</code> з інтеграційним тестом.</li>
 <li>Тести задачі 4 підставляють заглушку <code>fake_day_name</code>, яка знає відповіді для тестових дат. Задача 4 спирається лише на контракт <code>day_name</code>.</li>
 <li><code>report.json</code> генерує програма, у кожного свій. <code>kasa_2024_07.txt</code> — вхідні дані, однакові для всієї команди, без них проєкт не запуститься.</li>
+<li><code>git switch -c task-2-parsing</code> — результат той самий: нова гілка на поточному коміті й перехід на неї. <code>checkout</code> робить дві різні речі (гілки і файли), і помилка в аргументі може затерти зміни; <code>switch</code> працює лише з гілками, <code>restore</code> — лише з файлами.</li>
 </ol>
 </details>
 <h3 id="_15">Що далі<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
@@ -4254,7 +4357,7 @@
 <h2 id="_16">Документація і джерела<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Pro Git українською: <a href="https://git-scm.com/book/uk/v2">книга</a> — розділи 2 (основи: коміти, <code>.gitignore</code>) і 3 (гілки та злиття)</li>
-<li>Довідка Git: <a href="https://git-scm.com/docs/gitignore"><code>gitignore</code></a>, <a href="https://git-scm.com/docs/git-merge"><code>git merge</code></a>, <a href="https://git-scm.com/docs/git-switch"><code>git switch</code></a></li>
+<li>Довідка Git: <a href="https://git-scm.com/docs/gitignore"><code>gitignore</code></a>, <a href="https://git-scm.com/docs/git-merge"><code>git merge</code></a>, <a href="https://git-scm.com/docs/git-switch"><code>git switch</code></a>, <a href="https://git-scm.com/docs/git-restore"><code>git restore</code></a>, <a href="https://git-scm.com/docs/git-checkout"><code>git checkout</code></a></li>
 <li>GitHub Docs: <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests">Pull requests</a>, <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github">Resolving a merge conflict on GitHub</a></li>
 <li>Для охочих: MIT, <em>The Missing Semester of Your CS Education</em>, <a href="https://missing.csail.mit.edu/2020/version-control/">«Version Control (Git)»</a> — модель даних Git знизу вгору: знімки, коміти, вказівники.</li>
 </ul>

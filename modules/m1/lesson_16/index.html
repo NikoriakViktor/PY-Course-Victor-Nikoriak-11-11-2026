@@ -3734,7 +3734,7 @@
 <li>розв'язувати конфлікт злиття й пояснювати, чому код різних людей не конфліктує, коли кожен працює у своєму файлі;</li>
 <li>писати функцію за контрактом так, щоб проєкт працював після злиття всіх частин.</li>
 </ul>
-<p><strong>Задача розділу.</strong> Чотири команди по 4–6 людей; кожна збирає свою копію проєкту (<code>team_1/</code> … <code>team_4/</code>, шаблон — <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/tree/main/module_1/lessons/lesson_16_git_github_system/team_project"><code>team_project/</code></a>) — шість взаємозалежних задач — так, щоб у <code>main</code> пройшло <code>python check.py all</code>. Інструкція — у розділі <a href="#practice">«Практика»</a>.</p>
+<p><strong>Задача розділу.</strong> Командою з 4–6 людей зібрати проєкт <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/tree/main/module_1/lessons/lesson_16_git_github_system/team_project"><code>team_project/</code></a> — шість взаємозалежних задач — так, щоб у <code>main</code> пройшло <code>python check.py all</code>. Інструкція — у розділі <a href="#practice">«Практика»</a>.</p>
 <p><strong>Ноутбук заняття:</strong> <a class="md-button md-button--primary" href="https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/blob/main/module_1/lessons/lesson_16_git_github_system/note_lesson_16_git_github_system_student.ipynb">Відкрити вправи в Colab</a> <a class="solutions-link" href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/blob/main/module_1/lessons/lesson_16_git_github_system/note_lesson_16_git_github_system.ipynb">Переглянути розв’язки</a></p>
 <h2 id="_1">Пригадай<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>Дай відповідь подумки:</p>
@@ -4251,14 +4251,14 @@
 <h3 id="_11">Командна задача: звіт каси кафе<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>Команда з 4–6 людей. У маленькій команді хтось бере дві задачі.</p>
 <ol>
-<li>Чотири команди працюють <strong>прямо в репозиторії курсу</strong> <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026">NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026</a>, кожна у своїй теці: <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/tree/main/module_1/lessons/lesson_16_git_github_system/team_1"><code>team_1/</code></a>, <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/tree/main/module_1/lessons/lesson_16_git_github_system/team_2"><code>team_2/</code></a>, <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/tree/main/module_1/lessons/lesson_16_git_github_system/team_3"><code>team_3/</code></a>, <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/tree/main/module_1/lessons/lesson_16_git_github_system/team_4"><code>team_4/</code></a>. У кожній уже є шаблон, тести й заглушки. Окремий репозиторій створювати не треба, чужі теки не чіпаємо. Дорожня карта, як запускати перевірки і розбір кожної задачі — у <code>TEAM.md</code> своєї теки.</li>
-<li>Викладач додає учасників: <strong>Settings → Collaborators → Add people</strong> (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository">документація GitHub</a>). Кожен приймає запрошення, клонує репозиторій курсу (або робить <code>git pull</code>) і переходить у теку своєї команди, наприклад <code>module_1/lessons/lesson_16_git_github_system/team_2/</code>.</li>
+<li>Команда працює <strong>прямо в репозиторії курсу</strong> <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026">NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026</a>, у теці <code>module_1/lessons/lesson_16_git_github_system/team_project/</code>: там уже є шаблон, тести й заглушки. Окремий репозиторій створювати не треба. Дорожня карта команди, як запускати перевірки і розбір кожної задачі — у <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/blob/main/module_1/lessons/lesson_16_git_github_system/team_project/TEAM.md"><code>TEAM.md</code></a>.</li>
+<li>Викладач додає учасників: <strong>Settings → Collaborators → Add people</strong> (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository">документація GitHub</a>). Кожен приймає запрошення, клонує репозиторій курсу (або робить <code>git pull</code>) і переходить у <code>module_1/lessons/lesson_16_git_github_system/team_project/</code>.</li>
 <li>Команда розподіляє задачі 1–6. Кожен:<ul>
-<li><code>git switch main</code> і <code>git pull</code>, потім <code>git switch -c teamK-task-N-назва</code> (K — номер команди: гілки всіх команд в одному репозиторії);</li>
+<li><code>git switch main</code> і <code>git pull</code>, потім <code>git switch -c task-N-назва</code>;</li>
 <li>читає контракт у докстрінгах свого файлу, пише код;</li>
 <li><code>python check.py N</code> — поки всі тести не <code>OK</code>;</li>
 <li>дописує свій рядок у <code>TEAM.md</code>;</li>
-<li><code>git add</code> лише свої файли, <code>git commit</code> з добрим повідомленням, <code>git push -u origin teamK-task-N-назва</code>;</li>
+<li><code>git add</code> лише свої файли, <code>git commit</code> з добрим повідомленням, <code>git push -u origin task-N-назва</code>;</li>
 <li>відкриває PR у <code>main</code> репозиторію курсу.</li>
 </ul>
 </li>
@@ -4269,7 +4269,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>✅ Проєкт працює!
 </code></pre></div>
 <p>— останній рядок <code>python check.py all</code>, а <code>python main.py kasa_2024_07.txt</code> друкує звіт, як на початку уроку.</p>
-<p><strong>Що надіслати викладачеві:</strong> посилання на свої PR у <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/pulls">репозиторії курсу</a>. Там має бути видно шість PR вашої команди, кожен від своєї людини, з рев'ю.</p>
+<p><strong>Що надіслати викладачеві:</strong> посилання на свої PR у <a href="https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-11-11-2026/pulls">репозиторії курсу</a>. Там має бути видно шість PR, кожен від своєї людини, з рев'ю.</p>
 <h3 id="_12">Знайди помилку<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>Що піде не так у кожній ситуації?</p>
 <ol>

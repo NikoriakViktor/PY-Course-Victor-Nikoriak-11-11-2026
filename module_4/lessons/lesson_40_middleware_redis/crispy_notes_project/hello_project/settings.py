@@ -159,7 +159,7 @@ MESSAGE_TAGS = {
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        # SQLITE_PATH (урок 40) — інший файл бази, напр. для ../requests_client/requests_middleware.py
+        # SQLITE_PATH (урок 40) — інший файл бази, напр. для ../notes_middleware/requests_client/requests_middleware.py
         "NAME": os.environ.get("SQLITE_PATH", BASE_DIR / "db.sqlite3"),
     }
 }

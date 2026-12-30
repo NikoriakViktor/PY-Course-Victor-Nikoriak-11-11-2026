@@ -47,7 +47,7 @@ if __name__ == "__main__":
     create_file_v2()
     print(read_file_v2())
 
-    # Самоперевірка модуля mymod.py
+    # Самоперевірка модуля mymod.pyf0b75904c39ee4c956aa655fa5349ec094cd1bcb
     lines = count_lines("myfile.txt")
     chars = count_chars("myfile.txt")
     print(f"mymod.py -> lines: {lines}, chars: {chars}")
